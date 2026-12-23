@@ -20,12 +20,21 @@
   --text-font: "BerkshireSwash";
 }
 
+h1 {
+  font-family: var(--title-font);
+}
+
+p, span, button {
+  font-family: var(--text-font);
+}
+
 body {
   background-color: var(--bg-color);
 }
 
 .jigglyTitle {
   display: inline-block;
+  font-family: var(--title-font);
   --speed: 1s;
   --step: 0.05s;
   --height: 2px;
@@ -33,6 +42,7 @@ body {
 
 .jigglyTitle span {
   display: inline-block;
+  font-family: var(--title-font);
   white-space: pre;
   animation: wiggling var(--speed) ease-in-out infinite;
   animation-delay: calc(var(--i) * var(--step) * -1);
