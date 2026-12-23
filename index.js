@@ -9,3 +9,9 @@ document.querySelectorAll('.jigglyTitle').forEach((el) => {
     el.appendChild(span);
   });
 });
+
+const githubBTN = document.getElementById("githubLink")
+
+githubBTN.addEventListener("click", () => {
+    window.open("https://github.com/PokeGlitched/under-wraps", "_blank")
+})
