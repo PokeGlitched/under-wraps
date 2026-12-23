@@ -1,3 +1,15 @@
+@font-face {
+  font-family: "MountainsOfChristmas";
+  src: url(assets/fonts/Mountains_of_Christmas/MountainsofChristmas-Bold.ttf);
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Berkshire_Swash";
+  src: url(assets/fonts/Berkshire_Swash/BerkshireSwash-Regular.ttf);
+  font-weight: 400;
+}
+
 :root {
   --bg-color: ivory;
   --primary-color: crimson;
