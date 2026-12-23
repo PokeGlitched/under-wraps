@@ -5,7 +5,7 @@
 }
 
 @font-face {
-  font-family: "Berkshire_Swash";
+  font-family: "BerkshireSwash";
   src: url(assets/fonts/Berkshire_Swash/BerkshireSwash-Regular.ttf);
   font-weight: 400;
 }
@@ -16,8 +16,8 @@
   --accent-1: darkred;
   --secondary-color: green;
   --accent-2: lightgreen;
-  --title-font: ;
-  --text-font: ;
+  --title-font: "MountainsOfChristmas";
+  --text-font: "BerkshireSwash";
 }
 
 body {
