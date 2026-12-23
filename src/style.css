@@ -13,8 +13,8 @@ body {
 .jigglyTitle {
   display: inline-block;
   --speed: 1s;
-  --step: 0.08s;
-  --height: 5px;
+  --step: 0.05s;
+  --height: 2px;
 }
 
 .jigglyTitle span {
@@ -22,6 +22,14 @@ body {
   white-space: pre;
   animation: wiggling var(--speed) ease-in-out infinite;
   animation-delay: calc(var(--i) * var(--step) * -1);
+}
+
+.jigglyTitle span:nth-child(odd) {
+  color: var(--primary-color);
+}
+
+.jigglyTitle span:nth-child(even) {
+  color: var(--secondary-color);
 }
 
 @keyframes wiggling {
