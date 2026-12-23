@@ -46,3 +46,14 @@ body {
     animation: none;
   }
 }
+
+#githubLink {
+  border: none;
+  background-color: transparent;
+}
+
+#githubLink:hover {
+  filter: brightness(0.70);
+  transform: scale(1.1);
+  transition: 0.2s ease-out;
+}
