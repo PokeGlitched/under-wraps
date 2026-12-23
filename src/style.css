@@ -26,15 +26,16 @@ body {
 }
 
 @keyframes wiggling {
-  0%, 50%, 100% {
-    transform: translate(0, 0);
+  0%, 100% {
+    transform: translateY(var(--height));
   }
-
-  25% {
-    transform: (-2px);
+  50% {
+    transform: translateY(calc(var(--height) * -1));
   }
+}
 
-  75% {
-    transform: (-2px);
+@media (prefers-reduced-motion: reduce) {
+  .wave-text span {
+    animation: none;
   }
 }
