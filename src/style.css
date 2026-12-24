@@ -12,20 +12,20 @@
 
 :root {
   --bg-color: ivory;
-  --primary-color: crimson;
+  --primary-color: rgb(220, 20, 20);
   --accent-1: darkred;
   --secondary-color: green;
-  --accent-2: lightgreen;
-  --title-font: "MountainsOfChristmas";
-  --text-font: "BerkshireSwash";
+  --accent-2: darkgreen;
+  --MoC: "MountainsOfChristmas";
+  --Berk: "BerkshireSwash";
 }
 
 h1 {
-  font-family: var(--title-font);
+  font-family: var(--MoC);
 }
 
 p, span, button {
-  font-family: var(--text-font);
+  font-family: var(--Berk);
 }
 
 body {
@@ -34,7 +34,7 @@ body {
 
 .jigglyTitle {
   display: inline-block;
-  font-family: var(--title-font);
+  font-family: var(--MoC);
   --speed: 1s;
   --step: 0.05s;
   --height: 2px;
@@ -42,7 +42,7 @@ body {
 
 .jigglyTitle span {
   display: inline-block;
-  font-family: var(--title-font);
+  font-family: var(--MoC);
   white-space: pre;
   animation: wiggling var(--speed) ease-in-out infinite;
   animation-delay: calc(var(--i) * var(--step) * -1);
@@ -86,4 +86,14 @@ body {
   font-size: xx-large;
   justify-content: center;
   display: flex;
+}
+
+.tableHeader {
+  color: var(--primary-color);
+  font-family: var(--MoC);
+}
+
+.categoryHeader {
+  color: var(--secondary-color);
+  font-family: var(--Berk);
 }
