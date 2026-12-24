@@ -10,6 +10,11 @@ orgCreate.addEventListener("click", () => {
       let currentValue = orgCreateTable.rows[i].cells[1].querySelector("input").value
       currentExchange[currentKey] = currentValue
     }
+    if (currentExchange["Exchange Name"] == '' || currentExchange["Organizer Name"] == '' || currentExchange["Exchange Date"] == '') {
+      orgCreate.textContent = "The first three fields are REQUIRED."
+      setTimeout(() => orgCreate.textContent = "Create Gift Exchange?", 1000)
+      return
+    }
     console.log(currentExchange)
 })
 
