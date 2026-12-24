@@ -20,14 +20,17 @@ const dateGetter = document.getElementById("dateGetter")
 
 function minSet() {
   let currentTimeAndDate = new Date()
-  let timeZoneOff = currentTimeAndDate.getTimezoneOffset()
   let currentDate = currentTimeAndDate.getDate()
-  let currentMonth = currentTimeAndDate.getMonth()
+  if (currentDate < 10) currentDate = `0${currentDate}`
+  let currentMonth = (currentTimeAndDate.getMonth()) + 1
+  if (currentMonth < 10) currentMonth = `0${currentMonth}`
   let currentYear = currentTimeAndDate.getFullYear()
   let currentMinutes = currentTimeAndDate.getMinutes()
-  let currentTime = currentTimeAndDate.getHours()
-  dateGetter.min = `${currentYear}-${currentMonth}-${currentDate}T${currentHour}:${currentMinutes}`
+  if (currentMinutes < 10) currentMinutes = `0${currentMinutes}`
+  let currentHour = currentTimeAndDate.getHours()
+  if (currentHour < 10) currentHour = `0${currentHour}`
+  dateGetter.min = `${currentYear}-${currentMonth + 1}-${currentDate}T${currentHour}:${currentMinutes}`
 }
 
-dateGetter.addEventListener("change", minSet)
+window.addEventListener("DOMContentLoaded", minSet)
 
