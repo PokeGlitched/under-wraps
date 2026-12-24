@@ -97,3 +97,21 @@ body {
   color: var(--secondary-color);
   font-family: var(--Berk);
 }
+
+#tableContainerContainer {
+  justify-content: center;
+  display: flex;
+  align-items: center;
+}
+
+#tableContainer {
+  justify-content: center;
+  display: flexbox;
+  align-items: center;
+}
+
+#sumbitOrg {
+  background-color: var(--accent-2);
+  border-color: var(--primary-color);
+  color: var(--bg-color);
+}
