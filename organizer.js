@@ -12,3 +12,21 @@ orgCreate.addEventListener("click", () => {
     }
     console.log(currentExchange)
 })
+
+const dateGetter = document.getElementById("dateGetter")
+
+function minSet() {
+  let currentTimeAndDate = new Date()
+  let currentDate = currentTimeAndDate.getDate()
+  if (currentDate < 10) currentDate = `0${currentDate}`
+  let currentMonth = (currentTimeAndDate.getMonth()) + 1
+  if (currentMonth < 10) currentMonth = `0${currentMonth}`
+  let currentYear = currentTimeAndDate.getFullYear()
+  let currentMinutes = currentTimeAndDate.getMinutes()
+  if (currentMinutes < 10) currentMinutes = `0${currentMinutes}`
+  let currentHour = currentTimeAndDate.getHours()
+  if (currentHour < 10) currentHour = `0${currentHour}`
+  dateGetter.min = `${currentYear}-${currentMonth}-${currentDate}T${currentHour}:${currentMinutes}`
+}
+
+window.addEventListener("DOMContentLoaded", minSet)
