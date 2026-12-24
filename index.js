@@ -16,5 +16,18 @@ githubBTN.addEventListener("click", () => {
     window.open("https://github.com/PokeGlitched/under-wraps", "_blank")
 })
 
+const dateGetter = document.getElementById("dateGetter")
 
+function minSet() {
+  let currentTimeAndDate = new Date()
+  let timeZoneOff = currentTimeAndDate.getTimezoneOffset()
+  let currentDate = currentTimeAndDate.getDate()
+  let currentMonth = currentTimeAndDate.getMonth()
+  let currentYear = currentTimeAndDate.getFullYear()
+  let currentMinutes = currentTimeAndDate.getMinutes()
+  let currentTime = currentTimeAndDate.getHours()
+  dateGetter.min = `${currentYear}-${currentMonth}-${currentDate}T${currentHour}:${currentMinutes}`
+}
+
+dateGetter.addEventListener("change", minSet)
 
