@@ -16,6 +16,10 @@ orgCreate.addEventListener("click", () => {
       return
     }
     currentExchange["Exchange ID"] = crypto.randomUUID()
+
+    localStorage.setItem(`exchange${currentExchange["Exchange ID"]}`, JSON.stringify(exchange))
+
+
     console.log(currentExchange)
 })
 
