@@ -45,6 +45,6 @@ const sumbitID = document.getElementById("button3")
 
 sumbitID.addEventListener("click", () => {
   let currentExchangeID = exchangeIDInput.value
-  let saveExchange = JSON.parse(localStorage.getItem(`exchange${currentExchange[currentExchangeID]}`))
+  let saveExchange = JSON.parse(localStorage.getItem(`exchange${currentExchangeID}`))
   console.log(saveExchange)
 })
