@@ -12,10 +12,10 @@
 
 :root {
   --bg-color: ivory;
-  --primary-color: rgb(220, 20, 20);
-  --accent-1: darkred;
+  --primary-color: firebrick;
+  --accent-1: lightcoral;
   --secondary-color: green;
-  --accent-2: darkgreen;
+  --accent-2: lightgreen;
   --MoC: "MountainsOfChristmas";
   --Berk: "BerkshireSwash";
 }
@@ -24,8 +24,17 @@ h1 {
   font-family: var(--MoC);
 }
 
-p, span, button {
+p, span, button, a {
   font-family: var(--Berk);
+}
+
+a {
+  background-color: var(--accent-2);
+  color: var(--primary-color);
+  border: 2px;
+  border-color: var(--accent-1);
+  border-radius: 2px;
+  padding: 2px;
 }
 
 body {
