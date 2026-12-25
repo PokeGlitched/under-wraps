@@ -19,11 +19,7 @@ orgCreate.addEventListener("click", () => {
 
     localStorage.setItem(`exchange${currentExchange["Exchange ID"]}`, JSON.stringify(currentExchange))
 
-    let saveExchange = JSON.parse(localStorage.getItem(`exchange${currentExchange["Exchange ID"]}`))
-
-
     console.log(currentExchange)
-    console.log(saveExchange)
 })
 
 const dateGetter = document.getElementById("dateGetter")
@@ -43,3 +39,12 @@ function minSet() {
 }
 
 window.addEventListener("DOMContentLoaded", minSet)
+
+const exchangeIDInput = document.getElementById("grab")
+const sumbitID = document.getElementById("button3")
+
+sumbitID.addEventListener("click", () => {
+  let currentExchangeID = exchangeIDInput.value
+  let saveExchange = JSON.parse(localStorage.getItem(`exchange${currentExchange[currentExchangeID]}`))
+  console.log(saveExchange)
+})
