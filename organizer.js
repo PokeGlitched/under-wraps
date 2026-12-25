@@ -17,10 +17,13 @@ orgCreate.addEventListener("click", () => {
     }
     currentExchange["Exchange ID"] = crypto.randomUUID()
 
-    localStorage.setItem(`exchange${currentExchange["Exchange ID"]}`, JSON.stringify(exchange))
+    localStorage.setItem(`exchange${currentExchange["Exchange ID"]}`, JSON.stringify(currentExchange))
+
+    let saveExchange = JSON.parse(localStorage.getItem(`exchange${currentExchange["Exchange ID"]}`))
 
 
     console.log(currentExchange)
+    console.log(saveExchange)
 })
 
 const dateGetter = document.getElementById("dateGetter")
