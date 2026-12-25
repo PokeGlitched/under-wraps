@@ -4,6 +4,18 @@ const IDVars = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM1234567890"
 
 let currentExchange = {}
 
+function makeExchangeID(length) {
+  let id = ""
+  while (id.length < length) {
+    let byte = crypto.getRandomValues(new Uint8Array(1))[0]
+    if (byte < 248) {
+      id += IDVars[byte % 62]
+    }
+  }
+  return id
+}
+
+
 orgCreate.addEventListener("click", () => {
     currentExchange = {}
     for (let i = 1; i < orgCreateTable.rows.length; i++) {
@@ -16,7 +28,7 @@ orgCreate.addEventListener("click", () => {
       setTimeout(() => orgCreate.textContent = "Create Gift Exchange?", 1000)
       return
     }
-    currentExchange["Exchange ID"] = crypto.randomUUID()
+    currentExchange["Exchange ID"] = makeExchangeID(12)
 
     localStorage.setItem(`exchange${currentExchange["Exchange ID"]}`, JSON.stringify(currentExchange))
 
