@@ -1,5 +1,6 @@
 const orgCreate = document.getElementById("sumbitOrg")
 const orgCreateTable = document.getElementById("orgTable")
+const IDVars = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM1234567890"
 
 let currentExchange = {}
 
