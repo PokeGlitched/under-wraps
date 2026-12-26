@@ -1,8 +1,6 @@
 const organizerTable = document.getElementById("orgTable")
 const errorText = document.getElementById("errorText")
-
-
-
+const id = new URLSearchParams(window.location.search).get("id");
 
 //#region get this off my screen for a sec
 if (specificEx == undefined) {
