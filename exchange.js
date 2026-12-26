@@ -35,7 +35,7 @@ function scramble() {
     let shuffledParticipants = Array.from(allParticipants)  
     for (let i = shuffledParticipants.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [shuffledParticipants[i], shuffledParticipants[j]] = [shuffledParticipants[j], shuffledParticipants[i]];
+        [shuffledParticipants[i]["id"], shuffledParticipants[j]["id"]] = [shuffledParticipants[j]["id"], shuffledParticipants[i]["id"]];
     }
     return copy;
 }
@@ -52,4 +52,8 @@ addParticipant.addEventListener(() => {
     allParticipants.push(newParticipant)
 
     let shuffle = scramble()
+
+    for (let i = 0; i < allParticipants.length; i++) {
+        allParticipants[i]["recipient"] = shuffle[i]
+    }
 })
