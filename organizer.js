@@ -15,6 +15,7 @@ function makeExchangeID(length) {
   return id
 }
 
+const allInputs = document.querySelectorAll("input")
 
 orgCreate.addEventListener("click", () => {
     currentExchange = {}
@@ -33,6 +34,7 @@ orgCreate.addEventListener("click", () => {
     localStorage.setItem(`exchange${currentExchange["Exchange ID"]}`, JSON.stringify(currentExchange))
 
     console.log(currentExchange)
+    allInputs.textContent = ""
 })
 
 const dateGetter = document.getElementById("dateGetter")
