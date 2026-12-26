@@ -25,3 +25,31 @@ if (saveExchange === null || saveExchange === undefined) {
         }
     }
 }
+
+const addParticipant = document.getElementById("addParticipant")
+const participantName = document.getElementById("participantName")
+let participantCount = 0
+let allParticipants = []
+
+function scramble() {
+    let shuffledParticipants = Array.from(allParticipants)  
+    for (let i = shuffledParticipants.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffledParticipants[i], shuffledParticipants[j]] = [shuffledParticipants[j], shuffledParticipants[i]];
+    }
+    return copy;
+}
+
+addParticipant.addEventListener(() => {
+    let newName = participantName.value
+    participantCount++
+    let newParticipant = {}
+    newParticipant["name"] = newName
+    newParticipant["id"] = `P${participantCount}`
+    newParticipant["email"] = null
+    newParticipant["recipient"] = null
+    newParticipant["hasJoined"] = null
+    allParticipants.push(newParticipant)
+
+    let shuffle = scramble()
+})
