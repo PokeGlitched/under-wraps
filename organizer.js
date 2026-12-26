@@ -139,7 +139,7 @@ ExchangeCheckout.addEventListener("click", () => {
     const exchangeKey = document.createElement("a")
     exchangeKey.id = "toYourExchange"
     exchangeKey.textContent = `"${saveExchangeData["Exchange Name"]}" Organizer Page`
-    const params = new URLSearchParams({ id: saveExchangeData["Exchange ID"] });
+    const params = new URLSearchParams({id: saveExchangeData["Exchange ID"]});
     exchangeKey.href = `exchange.html?${params.toString()}`;
     document.body.appendChild(exchangeKey)
   } else {
