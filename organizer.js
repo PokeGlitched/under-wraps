@@ -139,7 +139,7 @@ ExchangeCheckout.addEventListener("click", () => {
     const exchangeKey = document.createElement("a")
     exchangeKey.id = "toYourExchange"
     exchangeKey.textContent = `"${saveExchangeData["Exchange Name"]}" Organizer Page`
-    exchangeKey.href = "exchange.html"
+    exchangeKey.href = `exchange.html?id=${saveExchangeData["Exchange ID"]}`
     document.body.appendChild(exchangeKey)
   } else {
     console.log("Incorrect Password")

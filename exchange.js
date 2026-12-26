@@ -1,7 +1,10 @@
 const organizerTable = document.getElementById("orgTable")
 const errorText = document.getElementById("errorText")
-let saveExchange
 
+
+
+
+//#region get this off my screen for a sec
 if (specificEx == undefined) {
     errorText.textContent = "The exchange ID has not been set. Please try again."
     setTimeout(() => errorText.textContent = "", 1000)
@@ -29,3 +32,4 @@ for (let i = 0; i < saveExchangeData.length; i++) {
         }
     }
 }
+//#endregion
