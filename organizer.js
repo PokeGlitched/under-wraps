@@ -1,3 +1,5 @@
+window.specificEx = ""
+
 document.querySelectorAll('.jigglyTitle').forEach((el) => {
   const letters = [...el.textContent];
   el.textContent = '';
@@ -108,7 +110,6 @@ sumbitID.addEventListener("click", () => {
 
 const ExchangeCheckout = document.getElementById("ExchangeCheckout")
 const IDPassword = document.getElementById("IDPassword")
-window.specificEx = ""
 
 ExchangeCheckout.addEventListener("click", () => {
   let currentExchangeID = exchangeIDInput.value
@@ -134,7 +135,7 @@ ExchangeCheckout.addEventListener("click", () => {
     oldExchange.remove()
     }
     console.log("Right Password")
-    window.specificEx = saveExchangeData["Exchange ID"]
+    specificEx = `${saveExchangeData["Exchange ID"]}`
     const exchangeKey = document.createElement("a")
     exchangeKey.id = "toYourExchange"
     exchangeKey.textContent = `"${saveExchangeData["Exchange Name"]}" Organizer Page`

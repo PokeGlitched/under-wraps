@@ -1,6 +1,6 @@
 const organizerTable = document.getElementById("orgTable")
 // window.currentExchangeID
-let saveExchange = JSON.parse(localStorage.getItem(`exchange${window.specificEx}`))
+let saveExchange = JSON.parse(localStorage.getItem(`exchange${specificEx}`))
 if (saveExchange === null) {
 ExchangeCheckout.textContent = "This exchange does not exist. Please try again with a valid ID."
 setTimeout(() => ExchangeCheckout.textContent = "Check Out Your Exchange!", 1000)
@@ -13,8 +13,7 @@ for (let i = 0; i < Object.keys(saveExchange).length; i++) {
 
 for (let i = 0; i < saveExchangeData.length; i++) {
     let newRow = organizerTable.addRow()
-    
-    for (let j = 0; j < 2; j++) {    
+    for (let j = 0; j < 2; j++) {       
         let newCell = newRow.addCell()
         if (j === 0) {
             newCell.textContent = Object.keys(saveExchange)[i]
