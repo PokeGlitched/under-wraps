@@ -35,14 +35,15 @@ orgCreate.addEventListener("click", () => {
     for (let i = 1; i < orgCreateTable.rows.length; i++) {
       let currentKey = orgCreateTable.rows[i].cells[0].querySelector("p").textContent
       let currentValue = orgCreateTable.rows[i].cells[1].querySelector("input").value
+      if (currentValue == '') currentValue = "Not Set"
       currentExchange[currentKey] = currentValue
     }
-    if (currentExchange["Exchange Name"] == '' || currentExchange["Organizer Name"] == '' || currentExchange["Exchange Date"] == '' || currentExchange["Exchange Password"] == '') {
+    if (currentExchange["Exchange Name"] == 'Not Set' || currentExchange["Organizer Name"] == 'Not Set' || currentExchange["Exchange Date"] == 'Not Set' || currentExchange["Exchange Password"] == 'Not Set') {
       orgCreate.textContent = "The first four fields are REQUIRED."
       setTimeout(() => orgCreate.textContent = "Create Gift Exchange?", 1000)
       return
     }
-    if (currentValue == "null") currentValue = "Not Set"
+    
     currentExchange["Exchange ID"] = makeExchangeID(6)
     IDSender.textContent = `Your Organizer Exchange Code is: ${currentExchange["Exchange ID"]}`
 
