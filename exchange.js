@@ -32,15 +32,15 @@ let participantCount = 0
 let allParticipants = []
 
 function scramble() {
-    let shuffledParticipants = Array.from(allParticipants)  
+    let shuffledParticipants = [...allParticipants]  
     for (let i = shuffledParticipants.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [shuffledParticipants[i]["id"], shuffledParticipants[j]["id"]] = [shuffledParticipants[j]["id"], shuffledParticipants[i]["id"]];
     }
-    return copy;
+    return shuffledParticipants;
 }
 
-addParticipant.addEventListener(() => {
+addParticipant.addEventListener("click", () => {
     let newName = participantName.value
     participantCount++
     let newParticipant = {}
@@ -50,11 +50,10 @@ addParticipant.addEventListener(() => {
     newParticipant["recipient"] = null
     newParticipant["hasJoined"] = null
     allParticipants.push(newParticipant)
-
-    let shuffle = scramble()
-
-    for (let i = 0; i < allParticipants.length; i++) {
-        allParticipants[i]["recipient"] = shuffle[i]
-    }
+    
+        let shuffle = scramble()
+        for (let i = 0; i < allParticipants.length; i++) {
+            allParticipants[i]["recipient"] = shuffle[i]
+        }
     participantName.value = ""
 })
