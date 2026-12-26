@@ -118,8 +118,9 @@ ExchangeCheckout.addEventListener("click", () => {
     saveExchangeData[Object.keys(saveExchange)[i]] = Object.values(saveExchange)[i]
   }
   if (IDPassword.value === saveExchangeData["Exchange Password"]) {
-    // go to specific exchange link (not there yet)
+    console.log("Right Password")
   } else {
+    console.log("Incorrect Password")
     ExchangeCheckout.textContent = "Your password is incorrect."
     setTimeout(() => ExchangeCheckout.textContent = "Check Out Your Exchange!", 1000)
     return
