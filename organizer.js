@@ -16,6 +16,13 @@ const IDVars = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM1234567890"
 
 let currentExchange = {}
 
+const budget = document.getElementById("budgie")
+
+budget.addEventListener("change", () => {
+  let currentPrice = Number(budget.value)
+  budget.value = `${currentPrice.toFixed(2)}`
+})
+
 function makeExchangeID(length) {
   let id = ""
   while (id.length < length) {
