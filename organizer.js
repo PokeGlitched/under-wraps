@@ -108,7 +108,15 @@ sumbitID.addEventListener("click", () => {
 })
 
 const ExchangeCheckout = document.getElementById("ExchangeCheckout")
+const IDPassword = document.getElementById("IDPassword")
 
 ExchangeCheckout.addEventListener(() => {
-  
+  let saveExchange = JSON.parse(localStorage.getItem(`exchange${currentExchangeID}`))
+  let saveExchangeData = ``
+  for (let i = 0; i < Object.keys(saveExchange).length; i++) {
+    saveExchangeData[Object.keys(saveExchange)[i]] = Object.values(saveExchange)[i]
+  }
+  if (IDPassword.value === saveExchangeData["Exchange Password"]) {
+    // go to specific exchange link (not there yet)
+  }
 })
