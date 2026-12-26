@@ -111,8 +111,14 @@ const IDPassword = document.getElementById("IDPassword")
 
 ExchangeCheckout.addEventListener("click", () => {
   let currentExchangeID = exchangeIDInput.value
+  let currentExchangePassword = IDPassword.value
+  if (currentExchangeID.trim() == "" || currentExchangePassword.trim() == "") {
+    ExchangeCheckout.textContent = "One of the fields was left blank. Please enter both the ID and a password to access your exchange."
+    setTimeout(() => ExchangeCheckout.textContent = "Check Out Your Exchange!", 1000)
+    return
+  }
   let saveExchange = JSON.parse(localStorage.getItem(`exchange${currentExchangeID}`))
-    if (saveExchange === null) {
+  if (saveExchange === null) {
     ExchangeCheckout.textContent = "This exchange does not exist. Please try again with a valid ID."
     setTimeout(() => ExchangeCheckout.textContent = "Check Out Your Exchange!", 1000)
     return
