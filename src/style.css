@@ -28,13 +28,17 @@ p, span, button, a {
   font-family: var(--Berk);
 }
 
-a {
-  background-color: var(--accent-2);
-  color: var(--primary-color);
-  border: 2px;
-  border-color: var(--accent-1);
+a, button {
+  background-color: var(--primary-color);
+  color: var(--bg-color);
   border-radius: 2px;
   padding: 2px;
+}
+
+a:hover, button:hover {
+  transform: scale(1.01);
+  transition: ease-in 0.2s;
+  filter: brightness(0.8);
 }
 
 body {
