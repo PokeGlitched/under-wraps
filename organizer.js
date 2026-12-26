@@ -81,6 +81,7 @@ sumbitID.addEventListener("click", () => {
   if (saveExchange === null) {
     sumbitID.textContent = "This exchange does not exist."
     setTimeout(() => sumbitID.textContent = "Lookup Exchange", 1000)
+    return
   }
   let saveExchangetext = ``
   for (let i = 0; i < Object.keys(saveExchange).length; i++) {
