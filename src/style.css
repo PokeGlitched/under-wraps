@@ -24,7 +24,7 @@ h1 {
   font-family: var(--MoC);
 }
 
-p, span, button, a {
+p, span, button, a, .text {
   font-family: var(--Berk);
 }
 

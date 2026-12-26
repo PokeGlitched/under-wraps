@@ -12,11 +12,14 @@ if (saveExchange === null || saveExchange === undefined) {
         let newRow = organizerTable.insertRow()
         for (let j = 0; j < 2; j++) {       
             let newCell = newRow.insertCell()
+            newCell.style.padding = "12px"
             if (j === 0) {
                 newCell.textContent = Object.keys(saveExchange)[i]
-                newCell.classList.insert("categoryHeader")
+                newCell.classList.add("categoryHeader")
             } else if (j === 1) {
                 newCell.textContent = Object.values(saveExchange)[i]
+                newCell.classList.add("text")
+                newCell.style.textAlign = "center"
             }
         }
     }
