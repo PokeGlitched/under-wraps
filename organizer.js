@@ -79,8 +79,9 @@ sumbitID.addEventListener("click", () => {
   let currentExchangeID = exchangeIDInput.value
   let saveExchange = JSON.parse(localStorage.getItem(`exchange${currentExchangeID}`))
   let saveExchangetext = ``
-  for (let i = 0; i < saveExchange.length; i++) {
-    saveExchangetext += `${saveExchange[i]}: ${saveExchange[i]}`
+  for (let i = 0; i < Object.keys(saveExchange).length; i++) {
+    saveExchangetext += `${Object.keys(saveExchange)[i]}: ${Object.values(saveExchange)[i]}.` + "\n"
+
   }
   hellothere.textContent = saveExchangetext
 })
