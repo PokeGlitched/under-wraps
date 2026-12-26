@@ -73,9 +73,14 @@ window.addEventListener("DOMContentLoaded", minSet)
 
 const exchangeIDInput = document.getElementById("grab")
 const sumbitID = document.getElementById("button3")
+const hellothere = document.getElementById("hellothere")
 
 sumbitID.addEventListener("click", () => {
   let currentExchangeID = exchangeIDInput.value
   let saveExchange = JSON.parse(localStorage.getItem(`exchange${currentExchangeID}`))
-  console.log(saveExchange)
+  let saveExchangetext = ``
+  for (let i = 0; i < saveExchange.length; i++) {
+    saveExchangetext += `${saveExchange[i]}: ${saveExchange[i]}`
+  }
+  hellothere.textContent = saveExchangetext
 })
