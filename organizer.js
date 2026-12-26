@@ -129,6 +129,8 @@ ExchangeCheckout.addEventListener("click", () => {
   }
   if (IDPassword.value === saveExchangeData["Exchange Password"]) {
     console.log("Right Password")
+    const exchangeKey = document.createElement("a")
+    exchangeKey.id = "toYourExchange"
   } else {
     console.log("Incorrect Password")
     ExchangeCheckout.textContent = "Your password is incorrect."
