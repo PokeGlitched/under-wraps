@@ -100,8 +100,8 @@ sumbitID.addEventListener("click", () => {
   }
   let saveExchangetext = ``
   for (let i = 0; i < Object.keys(saveExchange).length; i++) {
+    if (Object.keys(saveExchange)[i] !== "Exchange Password")
     saveExchangetext += `${Object.keys(saveExchange)[i]}: ${Object.values(saveExchange)[i]}.` + "\n"
-
   }
   hellothere.textContent = saveExchangetext
 })
