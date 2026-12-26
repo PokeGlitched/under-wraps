@@ -110,7 +110,7 @@ sumbitID.addEventListener("click", () => {
 const ExchangeCheckout = document.getElementById("ExchangeCheckout")
 const IDPassword = document.getElementById("IDPassword")
 
-ExchangeCheckout.addEventListener(() => {
+ExchangeCheckout.addEventListener("click", () => {
   let saveExchange = JSON.parse(localStorage.getItem(`exchange${currentExchangeID}`))
   let saveExchangeData = ``
   for (let i = 0; i < Object.keys(saveExchange).length; i++) {
