@@ -31,6 +31,7 @@ p, span, button, a {
 a, button {
   background-color: var(--primary-color);
   color: var(--bg-color);
+  border-color: var(--accent-1);
   border-radius: 2px;
   padding: 2px;
 }
@@ -89,12 +90,6 @@ body {
   background-color: transparent;
 }
 
-#button:hover {
-  filter: brightness(0.70);
-  transform: scale(1.1);
-  transition: 0.2s ease-out;
-}
-
 #title {
   font-size: xx-large;
   justify-content: center;
@@ -121,10 +116,4 @@ body {
   justify-content: center;
   display: flexbox;
   align-items: center;
-}
-
-#sumbitOrg {
-  background-color: var(--accent-2);
-  border-color: var(--primary-color);
-  color: var(--bg-color);
 }
