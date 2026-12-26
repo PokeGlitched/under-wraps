@@ -118,5 +118,9 @@ ExchangeCheckout.addEventListener(() => {
   }
   if (IDPassword.value === saveExchangeData["Exchange Password"]) {
     // go to specific exchange link (not there yet)
+  } else {
+    ExchangeCheckout.textContent = "Your password is incorrect."
+    setTimeout(() => ExchangeCheckout.textContent = "Check Out Your Exchange!", 1000)
+    return
   }
 })
