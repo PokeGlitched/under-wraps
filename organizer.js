@@ -43,6 +43,13 @@ orgCreate.addEventListener("click", () => {
       setTimeout(() => orgCreate.textContent = "Create Gift Exchange?", 1000)
       return
     }
+    if (Number(currentExchange["Budget"]) < 0) {
+      orgCreate.textContent = "You cannot have a negative budget."
+      setTimeout(() => orgCreate.textContent = "Create Gift Exchange?", 1000)
+      return
+    } else if (Number(currentExchange["Budget"]) === 0) {
+      currentExchange["Budget"] = "Not Set"
+    }
     
     currentExchange["Exchange ID"] = makeExchangeID(6)
     IDSender.textContent = `Your Organizer Exchange Code is: ${currentExchange["Exchange ID"]}`
