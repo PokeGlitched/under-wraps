@@ -47,8 +47,8 @@ orgCreate.addEventListener("click", () => {
       if (currentValue === '') currentValue = "Not Set"
       currentExchange[currentKey] = currentValue
     }
-    if (currentExchange["Exchange Name"] == 'Not Set' || currentExchange["Organizer Name"] == 'Not Set' || currentExchange["Exchange Date"] == 'Not Set' || currentExchange["Exchange Password"] == 'Not Set' || currentExchange["Participants"] == 'Not Set') {
-      orgCreate.textContent = "The first five fields are REQUIRED."
+    if (currentExchange["Exchange Name"] == 'Not Set' || currentExchange["Organizer Name"] == 'Not Set' || currentExchange["Exchange Date"] == 'Not Set' || currentExchange["Exchange Password"] == 'Not Set') {
+      orgCreate.textContent = "The first four fields are REQUIRED."
       setTimeout(() => orgCreate.textContent = "Create Gift Exchange?", 1000)
       return
     }
