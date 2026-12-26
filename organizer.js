@@ -35,6 +35,7 @@ orgCreate.addEventListener("click", () => {
     for (let i = 1; i < orgCreateTable.rows.length; i++) {
       let currentKey = orgCreateTable.rows[i].cells[0].querySelector("p").textContent
       let currentValue = orgCreateTable.rows[i].cells[1].querySelector("input").value
+      if (currentValue == null) currentValue = "Not Set"
       currentExchange[currentKey] = currentValue
     }
     if (currentExchange["Exchange Name"] == '' || currentExchange["Organizer Name"] == '' || currentExchange["Exchange Date"] == '' || currentExchange["Exchange Password"] == '') {
