@@ -95,8 +95,7 @@ sumbitID.addEventListener("click", () => {
   let currentExchangeID = exchangeIDInput.value
   let saveExchange = JSON.parse(localStorage.getItem(`exchange${currentExchangeID}`))
   if (saveExchange === null) {
-    sumbitID.textContent = "This exchange does not exist."
-    setTimeout(() => sumbitID.textContent = "Lookup Exchange (No Password Needed)", 1000)
+    hellothere.textContent = "This exchange does not exist. Please try again with a valid ID."
     return
   }
   let saveExchangetext = ``
