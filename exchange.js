@@ -16,6 +16,7 @@ if (saveExchange === null || saveExchange === undefined) {
             if (j === 0) {
                 newCell.textContent = Object.keys(saveExchange)[i]
                 newCell.classList.add("categoryHeader")
+                newCell.style.fontFamily = "var(--MoC)"
             } else if (j === 1) {
                 newCell.textContent = Object.values(saveExchange)[i]
                 newCell.classList.add("text")
