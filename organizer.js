@@ -34,7 +34,7 @@ orgCreate.addEventListener("click", () => {
     currentExchange = {}
     for (let i = 1; i < orgCreateTable.rows.length; i++) {
       let currentKey = orgCreateTable.rows[i].cells[0].querySelector("p").textContent
-      let currentValue = orgCreateTable.rows[i].cells[1].querySelector("input").value
+      let currentValue = orgCreateTable.rows[i].cells[1].querySelector("input").value.trim()
       if (currentValue == '') currentValue = "Not Set"
       currentExchange[currentKey] = currentValue
     }
