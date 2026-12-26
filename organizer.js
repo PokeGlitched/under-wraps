@@ -112,7 +112,7 @@ const IDPassword = document.getElementById("IDPassword")
 
 ExchangeCheckout.addEventListener("click", () => {
   let saveExchange = JSON.parse(localStorage.getItem(`exchange${currentExchangeID}`))
-  let saveExchangeData = ``
+  let saveExchangeData = []
   for (let i = 0; i < Object.keys(saveExchange).length; i++) {
     saveExchangeData[Object.keys(saveExchange)[i]] = Object.values(saveExchange)[i]
   }
