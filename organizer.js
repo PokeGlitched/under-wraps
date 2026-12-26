@@ -87,8 +87,8 @@ function minSet() {
 
 window.addEventListener("DOMContentLoaded", minSet)
 
-const exchangeIDInput = document.getElementById("grab")
-const sumbitID = document.getElementById("button3")
+const exchangeIDInput = document.getElementById("IDInput")
+const sumbitID = document.getElementById("lookup")
 const hellothere = document.getElementById("hellothere")
 
 sumbitID.addEventListener("click", () => {
@@ -96,7 +96,7 @@ sumbitID.addEventListener("click", () => {
   let saveExchange = JSON.parse(localStorage.getItem(`exchange${currentExchangeID}`))
   if (saveExchange === null) {
     sumbitID.textContent = "This exchange does not exist."
-    setTimeout(() => sumbitID.textContent = "Lookup Exchange", 1000)
+    setTimeout(() => sumbitID.textContent = "Lookup Exchange (No Password Needed)", 1000)
     return
   }
   let saveExchangetext = ``
@@ -105,4 +105,10 @@ sumbitID.addEventListener("click", () => {
 
   }
   hellothere.textContent = saveExchangetext
+})
+
+const ExchangeCheckout = document.getElementById("ExchangeCheckout")
+
+ExchangeCheckout.addEventListener(() => {
+  
 })
