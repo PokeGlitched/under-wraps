@@ -56,4 +56,5 @@ addParticipant.addEventListener(() => {
     for (let i = 0; i < allParticipants.length; i++) {
         allParticipants[i]["recipient"] = shuffle[i]
     }
+    participantName.value = ""
 })
