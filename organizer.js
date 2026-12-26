@@ -16,6 +16,7 @@ function makeExchangeID(length) {
 }
 
 const allInputs = document.querySelectorAll("input")
+const IDSender = document.getElementById("IDSender")
 
 orgCreate.addEventListener("click", () => {
     currentExchange = {}
@@ -29,12 +30,15 @@ orgCreate.addEventListener("click", () => {
       setTimeout(() => orgCreate.textContent = "Create Gift Exchange?", 1000)
       return
     }
-    currentExchange["Exchange ID"] = makeExchangeID(12)
+    currentExchange["Exchange ID"] = makeExchangeID(6)
+    IDSender.textContent = `Your Organizer Exchange Code is: ${currentExchange["Exchange ID"]}`
 
     localStorage.setItem(`exchange${currentExchange["Exchange ID"]}`, JSON.stringify(currentExchange))
 
     console.log(currentExchange)
-    allInputs.textContent = ""
+    for (let i = 0; i < allInputs.length; i++) {
+      allInputs[i].value = ""
+    }
 })
 
 const dateGetter = document.getElementById("dateGetter")
