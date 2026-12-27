@@ -9,9 +9,9 @@ if (saveExchange === null || saveExchange === undefined) {
     setTimeout(() => errorText.textContent = "", 10000)
 } else {
     allParticipants = saveExchange["Participants"]
-    totalParticipantCount = saveExchange["Total Participant Count"]
+    totalParticipantCount = 0
     for (let i = 0; i < Object.keys(saveExchange).length; i++) {
-        if (Object.keys(saveExchange)[i] !== "Participants") {
+        if (Object.keys(saveExchange)[i] !== "Participants" || Object.keys(saveExchange)[i] !== "Total Participant Count") {
             let newRow = organizerTable.insertRow()
             for (let j = 0; j < 2; j++) {       
                 let newCell = newRow.insertCell()
@@ -81,7 +81,7 @@ function scramble() {
 }
 
 addParticipant.addEventListener("click", () => {
-    totalParticipantCount += 1
+    totalParticipantCount = totalParticipantCount + 1
     saveExchange["Total Participant Count"] = totalParticipantCount
     let newName = participantName.value
     let newParticipant = {}
