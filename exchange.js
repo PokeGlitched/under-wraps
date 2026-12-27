@@ -10,18 +10,38 @@ if (saveExchange === null || saveExchange === undefined) {
 } else {
     allParticipants = saveExchange["Participants"]
     for (let i = 0; i < Object.keys(saveExchange).length; i++) {
-        let newRow = organizerTable.insertRow()
-        for (let j = 0; j < 2; j++) {       
-            let newCell = newRow.insertCell()
-            newCell.style.padding = "12px"
-            if (j === 0) {
-                newCell.textContent = Object.keys(saveExchange)[i]
-                newCell.classList.add("categoryHeader")
-                newCell.style.fontFamily = "var(--MoC)"
-            } else if (j === 1) {
-                newCell.textContent = Object.values(saveExchange)[i]
-                newCell.classList.add("text")
-                newCell.style.textAlign = "center"
+        if (Object.keys(saveExchange)[i] !== "Participants") {
+            let newRow = organizerTable.insertRow()
+            for (let j = 0; j < 2; j++) {       
+                let newCell = newRow.insertCell()
+                newCell.style.padding = "12px"
+                if (j === 0) {
+                    newCell.textContent = Object.keys(saveExchange)[i]
+                    newCell.classList.add("categoryHeader")
+                    newCell.style.fontFamily = "var(--MoC)"
+                } else if (j === 1) {
+                    newCell.textContent = Object.values(saveExchange)[i]
+                    newCell.classList.add("text")
+                    newCell.style.textAlign = "center"
+                }
+            }
+        } else if (Object.keys(saveExchange)[i] === "Participants") {
+            let newRow = organizerTable.insertRow()
+            for (let j = 0; j < 2; j++) {       
+                let newCell = newRow.insertCell()
+                newCell.style.padding = "12px"
+                if (j === 0) {
+                    newCell.textContent = Object.keys(saveExchange)[i]
+                    newCell.classList.add("categoryHeader")
+                    newCell.style.fontFamily = "var(--MoC)"
+                } else if (j === 1) {
+                    newCell.style.whiteSpace = "pre-line"
+                    for (let k = 0; k < allParticipants.length; k++) {
+                        newCell.textContent += `Participant ${k + 1}: ${allParticipants[k]["name"]} \n`
+                    }
+                    newCell.classList.add("text")
+                    newCell.style.textAlign = "center"
+                }
             }
         }
     }
