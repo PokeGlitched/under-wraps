@@ -5,4 +5,6 @@ const errorTextP2 = document.getElementById("errorTextP2")
 if (saveExchange === undefined) {
     errorTextP2.textContent = "This exchange does not exist. Please go back and reinput the code."
     window.location.assign("/html/participant/participant.html")
+} else {
+    saveExchange.text
 }
