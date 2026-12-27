@@ -73,9 +73,9 @@ function scramble() {
         }
     }
     if (!goodShuffle) {
-        scramble()
+        shuffledParticipants = scramble()
     }
-    return scramble();
+    return shuffledParticipants;
 }
 
 addParticipant.addEventListener("click", () => {
