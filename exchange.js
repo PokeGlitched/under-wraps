@@ -156,7 +156,9 @@ actionButton.addEventListener("click", () => {
     } else if (currentAction === "Rename Participant") {
         let renameDiv = document.createElement("div")
         let renamer = document.createElement("input")
+        renamer.placeholder = "New Name?"
         let renameBTN = document.createElement("button")
+        renameBTN.textContent = "Rename?"
         renameDiv.append(renamer)
         renameDiv.append(renameBTN)
         document.body.appendChild(renameDiv)
@@ -164,6 +166,7 @@ actionButton.addEventListener("click", () => {
             let newName = renamer.value
             let changedParticipant = allParticipants.find((participant) => participant.id === currentParticipant)
             changedParticipant.name = newName
+            localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
             window.location.reload()
             renameDiv.remove()
         })
