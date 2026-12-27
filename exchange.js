@@ -67,9 +67,9 @@ function scramble() {
     let goodShuffle
     for (let i = 0; i < allParticipants.length; i++) {
         if (allParticipants[i]["id"] === shuffledParticipants[i]) {
-            goodShuffle === false
+            goodShuffle = false
         } else {
-            continue
+            goodShuffle = true
         }
     }
     if (!goodShuffle) {
