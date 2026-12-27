@@ -21,7 +21,7 @@ sumbitID.addEventListener("click", () => {
     //#endregion 
     let insertBreak1 = document.createElement("br")
     document.body.append(insertBreak1)
-    let paramsObject = {exchangeID: saveExchange["id"], participantID: exchangeDropdown.value}
+    let paramsObject = {exchangeID: JSON.parse(localStorage.getItem(`exchange${exchangeIDInput.value}`))["Exchange ID"], participantID: exchangeDropdown.value}
     let participantParams = new URLSearchParams(paramsObject)
     const exchangePButton = document.createElement("a")
     exchangePButton.href = `/html/participant/exchangeviewer.html?${participantParams.toString()}`
