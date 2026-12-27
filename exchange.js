@@ -134,6 +134,10 @@ actionButton.addEventListener("click", () => {
     let currentParticipantID = participantDropdown.selectedOptions[0].dataset.id
     let currentParticipantIndex = allParticipants.findIndex((participant) => participant.id === currentParticipantID)
     let currentParticipant = allParticipants.find((participant) => participant.id === currentParticipantID)
+    
+    let pT = document.getElementById("participantTable")
+    if (pT) pT.remove()
+
     if (currentAction ===  "Remove Participant") {
         if (currentParticipantIndex !== -1) {
             allParticipants.splice(currentParticipantIndex, 1)
@@ -187,6 +191,24 @@ actionButton.addEventListener("click", () => {
             emailDiv.remove()
         })
     } else if (currentAction === "See Participant Details") {
-
+        let participantTable = document.createElement("table")
+        participantTable.id = "participantTable"
+        for (let i = 0; i < Object.keys(currentParticipant).length; i++) {
+            let newRow = participantTable.insertRow()
+            for (let j = 0; j < 2; j++) {       
+                let newCell = newRow.insertCell()
+                newCell.style.padding = "12px"
+                if (j === 0) {
+                    newCell.textContent = Object.keys(currentParticipant)[i]
+                    newCell.classList.add("categoryHeader")
+                    newCell.style.fontFamily = "var(--MoC)"
+                } else if (j === 1) {
+                    newCell.textContent = Object.values(currentParticipant)[i]
+                    newCell.classList.add("text")
+                    newCell.style.textAlign = "center"
+                }
+            }
+        }
+        document.body.append(participantTable)
     }
 })
