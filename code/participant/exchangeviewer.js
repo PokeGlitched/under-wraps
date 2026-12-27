@@ -53,6 +53,8 @@ if (saveExchange !== null) {
                 window.location.reload()
                 renameDiv.remove()
             })
+        } else if (currentAction === "findRecipient") {
+            //nothing yet lol
         }
     })
 }
