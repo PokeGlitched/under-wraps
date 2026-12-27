@@ -9,7 +9,8 @@ if (saveExchange === null || saveExchange === undefined) {
     setTimeout(() => errorText.textContent = "", 10000)
 } else {
     allParticipants = saveExchange["Participants"]
-    totalParticipantCount = 0
+    if (saveExchange["Total Participant Count"]) totalParticipantCount = saveExchange["Total Participant Count"];
+    else totalParticipantCount = 0;
     for (let i = 0; i < Object.keys(saveExchange).length; i++) {
         if (Object.keys(saveExchange)[i] !== "Participants" || Object.keys(saveExchange)[i] !== "Total Participant Count") {
             let newRow = organizerTable.insertRow()
