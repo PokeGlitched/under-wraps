@@ -141,8 +141,9 @@ ExchangeCheckout.addEventListener("click", () => {
     const exchangeKey = document.createElement("a")
     exchangeKey.id = "toYourExchange"
     exchangeKey.textContent = `"${saveExchangeData["Exchange Name"]}" Organizer Page`
-    const params = new URLSearchParams({id: saveExchangeData["Exchange ID"]});
-    exchangeKey.href = `html/org/exchange.html?${params.toString()}`;
+    let paramsObject = {id: JSON.parse(localStorage.getItem(`exchange${specificExchange.value}`))["Exchange ID"]}
+    let params = new URLSearchParams(paramsObject)
+    exchangeKey.href = `/html/org/exchange.html?${params.toString()}`
     document.body.appendChild(exchangeKey)
   } else {
     console.log("Incorrect Password")
