@@ -9,6 +9,7 @@ if (saveExchange === null || saveExchange === undefined) {
     setTimeout(() => errorText.textContent = "", 10000)
 } else {
     allParticipants = saveExchange["Participants"]
+    totalParticipantCount = saveExchange["Total Participant Count"]
     for (let i = 0; i < Object.keys(saveExchange).length; i++) {
         if (Object.keys(saveExchange)[i] !== "Participants") {
             let newRow = organizerTable.insertRow()
@@ -78,7 +79,7 @@ function scramble() {
     }
     return shuffledParticipants;
 }
-let totalParticipantCount = 0
+
 addParticipant.addEventListener("click", () => {
     totalParticipantCount += 1
     let newName = participantName.value
