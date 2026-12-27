@@ -1,9 +1,9 @@
 const exchangeIDInput = document.getElementById("IDInput")
 const sumbitID = document.getElementById("lookup")
 const errorTextP = document.getElementById("errorTextP")
-const saveExchange = JSON.parse(localStorage.getItem(`exchange${exchangeIDInput.value}`))
 
 sumbitID.addEventListener("click", () => {
+  const saveExchange = JSON.parse(localStorage.getItem(`exchange${exchangeIDInput.value}`))
   if (saveExchange !== undefined) {
     let exchangeDropdown = document.createElement("dropdown")
     for (let i = 0; i < saveExchange["Participants"].length; i++) {
