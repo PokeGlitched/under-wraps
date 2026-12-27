@@ -5,6 +5,7 @@ let allParticipantsList = saveExchange["Participants"]
 const detailsTable = document.getElementById("participantTable")
 const participantSelector = document.getElementById("participantSelector")
 const participantSelectBTN = document.getElementById("participantSelectBTN")
+const secretText = document.getElementById("secretText")
 
 function participantFinder(givenID) {
     return allParticipantsList.find((participant) => participant.id === givenID)
@@ -54,7 +55,8 @@ if (saveExchange !== null) {
                 renameDiv.remove()
             })
         } else if (currentAction === "findRecipient") {
-            //nothing yet lol
+            secretText.textContent = `Your responsibility is ... ${recieverName.toUpperCase()}!!! Hope you're happy with this. PSA: All exchanges are randomly generated, so don't blame anybody!`
+            setTimeout(() => secretText.textContent = "", 10000)
         }
     })
 }
