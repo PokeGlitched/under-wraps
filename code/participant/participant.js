@@ -18,6 +18,9 @@ sumbitID.addEventListener("click", () => {
     let participantParams = new URLSearchParams({exchangeID: saveExchange["id"], participantID: exchangeDropdown.value})
     const exchangePButton = document.createElement("button")
     exchangePButton.href = `html/participant/exchangeviewer.html?${participantParams.toString()}`
+    document.body.append(exchangeDropdown)
+    exchangePButton.style.whiteSpace = "pre-line"
+    exchangePButton.textContent = "Pick your name out of this list. \n If your name isn't here, talk to your organizer."
     document.body.append(exchangePButton)
   } else {
     errorTextP.textContent = "This exchange does not exist. Please try again with a valid ID."
