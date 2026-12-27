@@ -105,7 +105,7 @@ addParticipant.addEventListener("click", () => {
     newParticipant["id"] = `P${totalParticipantCount}`
     newParticipant["email"] = null
     newParticipant["recipient"] = null
-    newParticipant["hasJoined"] = null
+    newParticipant["hasJoined"] = false
     allParticipants.push(newParticipant)
     if (allParticipants.length > 3) {
         let shuffledIDs = scramble()
@@ -173,6 +173,7 @@ actionButton.addEventListener("click", () => {
     } else if (currentAction === "Set Participant Email") {
         let emailDiv = document.createElement("div")
         let emailer = document.createElement("input")
+        emailer.type = "email"
         emailer.placeholder = "New Email?"
         let emailBTN = document.createElement("button")
         emailBTN.textContent = "Change Email"
@@ -187,5 +188,7 @@ actionButton.addEventListener("click", () => {
             window.location.reload()
             emailDiv.remove()
         })
+    } else if (currentAction === "Resend Invitation") {
+
     }
 })
