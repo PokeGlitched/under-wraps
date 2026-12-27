@@ -89,7 +89,7 @@ function scramble() {
         } else {
             goodShuffle = true
         }
-    }
+    } 
     if (!goodShuffle) {
         shuffledParticipants = scramble()
     }
