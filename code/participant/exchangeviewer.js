@@ -49,7 +49,7 @@ if (saveExchange !== null) {
             renameBTN.addEventListener("click", () => {
                 let newName = renamer.value.trim()
                 viewer.name = newName
-                localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
+                localStorage.setItem(`exchange${specificExchange}`, JSON.stringify(saveExchange))
                 window.location.reload()
                 renameDiv.remove()
             })
