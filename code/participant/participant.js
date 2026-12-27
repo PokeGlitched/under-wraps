@@ -1,6 +1,6 @@
 const exchangeIDInput = document.getElementById("IDInput")
 const sumbitID = document.getElementById("lookup")
-const hellothere = document.getElementById("hellothere")
+const errorTextP = document.getElementById("errorTextP")
 
 sumbitID.addEventListener("click", () => {
   if (JSON.parse(localStorage.getItem(`exchange${exchangeIDInput.value}`)) !== undefined) {
@@ -9,7 +9,7 @@ sumbitID.addEventListener("click", () => {
     exchangePButton.href = `html/participant/exchangeviewer.html?${params.toString()}`;
     document.body.append(exchangePButton)
   } else {
-    hellothere.textContent = "This exchange does not exist. Please try again with a valid ID."
-    setTimeout(() => hellothere.textContent = "", 1000)
+    errorTextP.textContent = "This exchange does not exist. Please try again with a valid ID."
+    setTimeout(() => errorTextP.textContent = "", 1000)
   }
 })
