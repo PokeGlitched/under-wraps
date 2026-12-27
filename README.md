@@ -4,9 +4,16 @@ Keep your Secret Santa celebration under wraps!
 # About
 Hello! This is a Secret Santa program, but can be used for any anonymous gift givings.
 
+I made this because this year, my Secret Santa Exchange got pretty complicated with people dropping at the last minute, so I wanted to try my hand at coding some!
+This project is/was a lot harder than it seems, mainly because most sites need to incorporate passwords and emails, which is actually a lot harder than it seems. I originally planned for this website to be completely function in one week, but it seems that I was very mistaken (XD).
+
+As of this point (12/27/26), the exchange functions technically work, but there are extreme, and I mean EXTREME limitations, including, (but probaly not limited to):
+- Exchanges are only saved in localStorage, which in layman's terms means only syncs to one computer / Chrome profile.
+- Website isn't that great on mobile (haven't tested it out personally, but I haven't added ANY features to make it mobile friendly, so yea/)
+
 # How to Use
 - Open website @ (not here yet)
 - Make a (fake, or even real) gift exchannge
 - Try out all of the features
 
-(No account required, just remember to save you link before closing out the tab.)
+(No account required, just remember to save your link before closing out the tab.)
