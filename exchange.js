@@ -134,5 +134,6 @@ actionButton.addEventListener("click", () => {
             newOption.dataset.id = allParticipants[i]["id"]
             participantDropdown.append(newOption)
         }
+        window.location.reload()
     }
 })
