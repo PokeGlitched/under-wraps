@@ -25,3 +25,8 @@ No code was AI written, and all bugs were cracked by me.
 
 (Ex: AI: "bro this func is broke fr" Me: "oops i'll fix it")
 
+(Also also before I forget, the wavy text was AI-generated fully (too complicated for me to understand lol))
+
+## Tech Used
+- The Big Three (HTML/JS/CSS)
+- Pretty sure that's it, may have some left over code.
