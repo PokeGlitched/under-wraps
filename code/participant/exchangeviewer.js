@@ -14,4 +14,5 @@ if (saveExchange === undefined) {
 } else {
     const viewer = participantFinder(specificPerson)
     const reciever = participantFinder(viewer["recipient"])
+    const recieverName = reciever["name"]
 }
