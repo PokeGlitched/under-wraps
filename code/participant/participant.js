@@ -22,7 +22,6 @@ sumbitID.addEventListener("click", () => {
     let participantParams = new URLSearchParams(paramsObject)
     const exchangePButton = document.createElement("button")
     exchangePButton.href = `html/participant/exchangeviewer.html?${participantParams.toString()}`
-    
     exchangePButton.style.whiteSpace = "pre-line"
     exchangePButton.textContent = "Pick your name out of this list. \n If your name isn't here, talk to your organizer."
     document.body.append(exchangePButton)
