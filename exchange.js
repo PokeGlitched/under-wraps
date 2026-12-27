@@ -48,13 +48,11 @@ addParticipant.addEventListener("click", () => {
     newParticipant["email"] = null
     newParticipant["recipient"] = null
     newParticipant["hasJoined"] = null
-    saveExchange["Participants"].push(newParticipant)
-
-        let shuffle = scramble()
-        for (let i = 0; i < saveExchange["Participants"].length; i++) {
-            saveExchange["Participants"][i]["recipient"] = shuffle[i]
-        }
+    let shuffle = scramble()
+    for (let i = 0; i < saveExchange["Participants"].length; i++) {
+        saveExchange["Participants"][i]["recipient"] = shuffle[i]
+    }
     participantName.value = ""
-
+    saveExchange["Participants"].push(newParticipant)
     window.location.reload()
 })
