@@ -58,7 +58,7 @@ function scramble() {
     }
     for (let i = shuffledParticipants.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [shuffledParticipants[i]["id"], shuffledParticipants[j]["id"]] = [shuffledParticipants[j]["id"], shuffledParticipants[i]["id"]];
+        [shuffledParticipants[i], shuffledParticipants[j]] = shuffledParticipants[j], [shuffledParticipants[i]];
     }
     return shuffledParticipants;
 }
