@@ -8,7 +8,7 @@ sumbitID.addEventListener("click", () => {
     const params = new URLSearchParams({id: exchangeIDInput.value});
     exchangeKey.href = `exchangeviewer.html?${params.toString()}`;
   } else {
-    ExchangeCheckout.textContent = "This exchange does not exist. Please try again with a valid ID."
-    setTimeout(() => ExchangeCheckout.textContent = "Check Out Your Exchange!", 1000)
+    hellothere.textContent = "This exchange does not exist. Please try again with a valid ID."
+    setTimeout(() => hellothere.textContent = "", 1000)
   }
 })
