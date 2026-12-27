@@ -163,7 +163,7 @@ actionButton.addEventListener("click", () => {
         renameDiv.append(renameBTN)
         document.body.appendChild(renameDiv)
         renameBTN.addEventListener("click", () => {
-            let newName = renamer.value
+            let newName = renamer.value.trim()
             let changedParticipant = allParticipants.find((participant) => participant.id === currentParticipant)
             changedParticipant.name = newName
             localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
