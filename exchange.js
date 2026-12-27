@@ -75,7 +75,7 @@ function scramble() {
     if (!goodShuffle) {
         scramble()
     }
-    return shuffledParticipants;
+    return scramble();
 }
 
 addParticipant.addEventListener("click", () => {
