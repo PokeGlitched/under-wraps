@@ -116,7 +116,7 @@ actionButton.addEventListener("click", () => {
     let currentParticipant = participantDropdown.selectedOptions[0].dataset.id
 
     if (currentAction ===  "Remove Participant") {
-        let begone = allParticipants.findIndex((participant) => participant.id === currentParticipant.id)
+        let begone = allParticipants.findIndex((participant) => participant.id === currentParticipant)
         if (begone !== -1) {
             allParticipants.splice(begone, 1)
         }
