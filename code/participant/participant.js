@@ -3,12 +3,13 @@ const sumbitID = document.getElementById("lookup")
 const errorTextP = document.getElementById("errorTextP")
 
 sumbitID.addEventListener("click", () => {   
-  const saveExchange = JSON.parse(localStorage.getItem(`exchange${exchangeIDInput.value}`))
-  if (saveExchange !== undefined) {
+  let saveExchange = JSON.parse(localStorage.getItem(`exchange${exchangeIDInput.value}`))
+  if (saveExchange !== undefined || saveExchange) {
     //#region dropdown
     let exchangeDropdown = document.createElement("select")
-    for (let i = 0; i < saveExchange["Participants"].length; i++) {
-      let currentParticipant = saveExchange["Participants"][i]
+    let participants = JSON.parse(localStorage.getItem(`exchange${exchangeIDInput.value}`))["Participants"]
+    for (let i = 0; i < participants.length; i++) {
+      let currentParticipant = participants[i]
       let currentParticipantName = currentParticipant["name"]
       let currentParticipantID = currentParticipant["id"]
       let option = document.createElement("option")
