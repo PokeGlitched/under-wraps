@@ -12,7 +12,7 @@ if (saveExchange === null || saveExchange === undefined) {
     if (saveExchange["Total Participant Count"]) totalParticipantCount = saveExchange["Total Participant Count"];
     else totalParticipantCount = 0;
     for (let i = 0; i < Object.keys(saveExchange).length; i++) {
-        if (Object.keys(saveExchange)[i] !== "Participants" || Object.keys(saveExchange)[i] !== "Total Participant Count") {
+        if (Object.keys(saveExchange)[i] !== "Participants" && Object.keys(saveExchange)[i] !== "Total Participant Count") {
             let newRow = organizerTable.insertRow()
             for (let j = 0; j < 2; j++) {       
                 let newCell = newRow.insertCell()
