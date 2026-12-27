@@ -116,9 +116,9 @@ actionButton.addEventListener("click", () => {
     let currentParticipant = participantDropdown.selectedOptions[0].dataset.id
 
     if (currentAction ===  "Remove Participant") {
-        let begone = allParticipants.findIndex((participant) => participant.id === currentParticipant)
-        if (begone !== -1) {
-            allParticipants.splice(begone, 1)
+        let removalIndex = allParticipants.findIndex((participant) => participant.id === currentParticipant)
+        if (removalIndex !== -1) {
+            allParticipants.splice(removalIndex, 1)
         }
         if (allParticipants.length > 3) {
         let shuffledIDs = scramble()
