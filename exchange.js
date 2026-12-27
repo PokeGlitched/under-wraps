@@ -29,10 +29,9 @@ if (saveExchange === null || saveExchange === undefined) {
 const addParticipant = document.getElementById("addParticipant")
 const participantName = document.getElementById("participantName")
 let participantCount = 0
-let allParticipants = []
 
 function scramble() {
-    let shuffledParticipants = [...allParticipants]  
+    let shuffledParticipants = saveExchange["Participants"]  
     for (let i = shuffledParticipants.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [shuffledParticipants[i]["id"], shuffledParticipants[j]["id"]] = [shuffledParticipants[j]["id"], shuffledParticipants[i]["id"]];
@@ -49,11 +48,13 @@ addParticipant.addEventListener("click", () => {
     newParticipant["email"] = null
     newParticipant["recipient"] = null
     newParticipant["hasJoined"] = null
-    allParticipants.push(newParticipant)
-    
+    saveExchange["Participants"].push(newParticipant)
+
         let shuffle = scramble()
-        for (let i = 0; i < allParticipants.length; i++) {
-            allParticipants[i]["recipient"] = shuffle[i]
+        for (let i = 0; i < saveExchange["Participants"].length; i++) {
+            saveExchange["Participants"][i]["recipient"] = shuffle[i]
         }
     participantName.value = ""
+
+    window.location.reload()
 })
