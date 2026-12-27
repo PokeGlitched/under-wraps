@@ -1,4 +1,5 @@
-const specificEx = new URLSearchParams(window.location.search).get("id");
+const specificExchange = new URLSearchParams(window.location.search).get("exchangeID");
+const specificPerson = new URLSearchParams(window.location.search).get("participantID");
 let saveExchange = JSON.parse(localStorage.getItem(`exchange${specificEx}`))
 const errorTextP2 = document.getElementById("errorTextP2")
 
