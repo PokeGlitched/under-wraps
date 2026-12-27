@@ -119,5 +119,19 @@ actionButton.addEventListener("click", () => {
         if (begone !== -1) {
             allParticipants.splice(begone, 1)
         }
+        if (allParticipants.length > 3) {
+        let shuffledIDs = scramble()
+        for (let i = 0; i < allParticipants.length; i++) {
+            allParticipants[i]["recipient"] = shuffledIDs[i]
+        }
+        }
+        localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
+        participantDropdown.innerHTML = ""
+        for (let i = 0; i < allParticipants.length; i++) {
+            let newOption = document.createElement("option")
+            newOption.textContent = `Participant ${i + 1}: ${allParticipants[i]["name"]} \n`
+            newOption.dataset.id = allParticipants[i]["id"]
+            participantDropdown.append(newOption)
+        }
     }
 })
