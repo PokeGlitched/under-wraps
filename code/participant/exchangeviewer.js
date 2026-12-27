@@ -2,17 +2,15 @@ const specificExchange = new URLSearchParams(window.location.search).get("exchan
 const specificPerson = new URLSearchParams(window.location.search).get("participantID");
 let saveExchange = JSON.parse(localStorage.getItem(`exchange${specificExchange}`))
 let allParticipantsList = saveExchange["Participants"]
-const errorTextP2 = document.getElementById("errorTextP2")
 const detailsTable = document.getElementById("participantTable")
+const participantSelector = document.getElementById("participantSelector")
+const participantSelectBTN = document.getElementById("participantSelectBTN")
 
 function participantFinder(givenID) {
     return allParticipantsList.find((participant) => participant.id === givenID)
 }
 
-if (saveExchange === null) {
-    errorTextP2.textContent = "This exchange does not exist. Please go back and reinput the code."
-    window.location.assign("/html/participant/participant.html")
-} else {
+if (saveExchange !== null) {
     const viewer = participantFinder(specificPerson)
     const reciever = participantFinder(viewer["recipient"])
     const recieverName = reciever["name"]
@@ -36,4 +34,6 @@ if (saveExchange === null) {
                 }
             }
         }
-    }
+    
+    
+}
