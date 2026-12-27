@@ -49,8 +49,6 @@ if (saveExchange === null || saveExchange === undefined) {
 
 const addParticipant = document.getElementById("addParticipant")
 const participantName = document.getElementById("participantName")
-let participantCount = 0
-
 
 function scramble() {
     let shuffledParticipants = []
@@ -67,17 +65,16 @@ function scramble() {
 
 addParticipant.addEventListener("click", () => {
     let newName = participantName.value
-    participantCount++
     let newParticipant = {}
     newParticipant["name"] = newName
-    newParticipant["id"] = `P${participantCount}`
+    newParticipant["id"] = `P${allParticipants.length}`
     newParticipant["email"] = null
     newParticipant["recipient"] = null
     newParticipant["hasJoined"] = null
     allParticipants.push(newParticipant)
-    let shuffle = scramble()
+    let shuffledIDs = scramble()
     for (let i = 0; i < allParticipants.length; i++) {
-        allParticipants[i]["recipient"] = shuffle[i]
+        allParticipants[i]["recipient"] = shuffledIDs[i]
     }
     participantName.value = ""
     localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
