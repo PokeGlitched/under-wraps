@@ -52,13 +52,28 @@ const participantName = document.getElementById("participantName")
 
 function scramble() {
     let shuffledParticipants = []
+    if (allParticipants.length < 3) {
+        errorText.textContent = "There are not enough people in this exchange. Please add more before you can continue."
+        setTimeout(() => errorText.textContent = "", 10000)
+    }
     for (let i = 0; i < allParticipants.length; i++) {
         let currentID = allParticipants[i]["id"]
         shuffledParticipants.push(currentID)
     }
     for (let i = shuffledParticipants.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [shuffledParticipants[i], shuffledParticipants[j]] = shuffledParticipants[j], [shuffledParticipants[i]];
+        [shuffledParticipants[i], shuffledParticipants[j]] = [shuffledParticipants[j], shuffledParticipants[i]];
+    }
+    let goodShuffle
+    for (let i = 0; i < allParticipants.length; i++) {
+        if (allParticipants[i]["id"] === shuffledParticipants[i]) {
+            goodShuffle === false
+        } else {
+            continue
+        }
+    }
+    if (!goodShuffle) {
+        scramble()
     }
     return shuffledParticipants;
 }
