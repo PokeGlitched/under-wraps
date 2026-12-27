@@ -55,6 +55,7 @@ function scramble() {
     if (allParticipants.length < 3) {
         errorText.textContent = "There are not enough people in this exchange. Please add more before you can continue."
         setTimeout(() => errorText.textContent = "", 10000)
+        return
     }
     for (let i = 0; i < allParticipants.length; i++) {
         let currentID = allParticipants[i]["id"]
@@ -87,9 +88,11 @@ addParticipant.addEventListener("click", () => {
     newParticipant["recipient"] = null
     newParticipant["hasJoined"] = null
     allParticipants.push(newParticipant)
-    let shuffledIDs = scramble()
-    for (let i = 0; i < allParticipants.length; i++) {
-        allParticipants[i]["recipient"] = shuffledIDs[i]
+    if (allParticipants > 3) {
+        let shuffledIDs = scramble()
+        for (let i = 0; i < allParticipants.length; i++) {
+            allParticipants[i]["recipient"] = shuffledIDs[i]
+        }
     }
     participantName.value = ""
     localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
