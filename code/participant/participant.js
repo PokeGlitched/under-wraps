@@ -4,7 +4,7 @@ const errorTextP = document.getElementById("errorTextP")
 const saveExchange = JSON.parse(localStorage.getItem(`exchange${exchangeIDInput.value}`))
 
 sumbitID.addEventListener("click", () => {
-  if (saveExchange !== null) {
+  if (saveExchange !== undefined) {
     let exchangeDropdown = document.createElement("dropdown")
     for (let i = 0; i < saveExchange["Participants"].length; i++) {
       let currentParticipant = saveExchange["Participants"][i]
