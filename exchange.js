@@ -208,7 +208,7 @@ actionButton.addEventListener("click", () => {
             }
         }
         document.body.append(participantTable)
-    } else if (currentAction === "Reset Exchange") {
-        
+    } else if (currentAction === "Reset Participant Amounts") {
+        allParticipants = {}
     }
 })
