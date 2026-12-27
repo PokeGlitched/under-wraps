@@ -54,6 +54,7 @@ addParticipant.addEventListener("click", () => {
         saveExchange["Participants"][i]["recipient"] = shuffle[i]
     }
     participantName.value = ""
-    
+    localStorage.clear()
+    localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
     window.location.reload()
 })
