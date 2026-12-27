@@ -28,7 +28,7 @@ if (saveExchange === null) {
                     newCell.style.fontFamily = "var(--MoC)"
                 } else if (j === 1) {
                     let currentText = Object.values(viewer)[i]
-                    if (currentText == "" || currentText == "") {
+                    if (currentText == "" || currentText == null) {
                         newCell.textContent = "Not Set"
                     } else newCell.textContent = `${currentText}`
                     newCell.classList.add("text")
