@@ -27,7 +27,10 @@ if (saveExchange === null) {
                     newCell.classList.add("categoryHeader")
                     newCell.style.fontFamily = "var(--MoC)"
                 } else if (j === 1) {
-                    newCell.textContent = Object.values(viewer)[i]
+                    let currentText = Object.values(viewer)[i]
+                    if (currentText == "" || currentText == "") {
+                        newCell.textContent = "Not Set"
+                    } else newCell.textContent = `${currentText}`
                     newCell.classList.add("text")
                     newCell.style.textAlign = "center"
                 }
