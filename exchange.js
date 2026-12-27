@@ -45,6 +45,21 @@ if (saveExchange === null || saveExchange === undefined) {
                     newCell.style.textAlign = "center"
                 }
             }
+        } else if (Object.keys(saveExchange)[i] === "Total Participant Count") {
+            let newRow = organizerTable.insertRow()
+            for (let j = 0; j < 2; j++) {       
+                let newCell = newRow.insertCell()
+                newCell.style.padding = "12px"
+                if (j === 0) {
+                    newCell.textContent = Object.keys(saveExchange)[i]
+                    newCell.classList.add("categoryHeader")
+                    newCell.style.fontFamily = "var(--MoC)"
+                } else if (j === 1) {
+                    newCell.textContent += `${allParticipants.length} Participants`
+                    newCell.classList.add("text")
+                    newCell.style.textAlign = "center"
+                }
+            }
         }
     }
 }
