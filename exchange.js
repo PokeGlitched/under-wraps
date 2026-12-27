@@ -170,6 +170,22 @@ actionButton.addEventListener("click", () => {
             window.location.reload()
             renameDiv.remove()
         })
-
+    } else if (currentAction === "Set Participant Email") {
+        let emailDiv = document.createElement("div")
+        let emailer = document.createElement("input")
+        emailer.placeholder = "New Email?"
+        let emailBTN = document.createElement("button")
+        emailBTN.textContent = "Change Email"
+        emailDiv.append(emailer)
+        emailDiv.append(emailBTN)
+        document.body.appendChild(emailDiv)
+        emailBTN.addEventListener("click", () => {
+            let newEmail = emailer.value.trim()
+            let changedParticipant = allParticipants.find((participant) => participant.id === currentParticipant)
+            changedParticipant.email = newEmail
+            localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
+            window.location.reload()
+            emailDiv.remove()
+        })
     }
 })
