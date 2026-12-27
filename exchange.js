@@ -131,12 +131,12 @@ const actionButton = document.getElementById("action")
 
 actionButton.addEventListener("click", () => {
     let currentAction = actionDropdown.value
-    let currentParticipant = participantDropdown.selectedOptions[0].dataset.id
-
+    let currentParticipantID = participantDropdown.selectedOptions[0].dataset.id
+    let currentParticipantIndex = allParticipants.findIndex((participant) => participant.id === currentParticipantID)
+    let currentParticipant = allParticipants.find((participant) => participant.id === currentParticipantID)
     if (currentAction ===  "Remove Participant") {
-        let removalIndex = allParticipants.findIndex((participant) => participant.id === currentParticipant)
-        if (removalIndex !== -1) {
-            allParticipants.splice(removalIndex, 1)
+        if (currentParticipantIndex !== -1) {
+            allParticipants.splice(currentParticipantIndex, 1)
         }
         if (allParticipants.length > 3) {
         let shuffledIDs = scramble()
@@ -164,8 +164,7 @@ actionButton.addEventListener("click", () => {
         document.body.appendChild(renameDiv)
         renameBTN.addEventListener("click", () => {
             let newName = renamer.value.trim()
-            let changedParticipant = allParticipants.find((participant) => participant.id === currentParticipant)
-            changedParticipant.name = newName
+            currentParticipant.name = newName
             localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
             window.location.reload()
             renameDiv.remove()
@@ -182,13 +181,12 @@ actionButton.addEventListener("click", () => {
         document.body.appendChild(emailDiv)
         emailBTN.addEventListener("click", () => {
             let newEmail = emailer.value.trim()
-            let changedParticipant = allParticipants.find((participant) => participant.id === currentParticipant)
-            changedParticipant.email = newEmail
+            currentParticipant.email = newEmail
             localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
             window.location.reload()
             emailDiv.remove()
         })
-    } else if (currentAction === "Resend Invitation") {
+    } else if (currentAction === "See Participant Details") {
 
     }
 })
