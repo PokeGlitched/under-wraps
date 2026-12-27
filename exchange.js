@@ -2,12 +2,13 @@ const organizerTable = document.getElementById("orgTable")
 const errorText = document.getElementById("errorText")
 const specificEx = new URLSearchParams(window.location.search).get("id");
 let saveExchange = JSON.parse(localStorage.getItem(`exchange${specificEx}`))
-let allParticipants = saveExchange["Participants"]
+let allParticipants
 
 if (saveExchange === null || saveExchange === undefined) {
     errorText.textContent = "This exchange does not exist. Please try again."
     setTimeout(() => errorText.textContent = "", 10000)
 } else {
+    allParticipants = saveExchange["Participants"]
     for (let i = 0; i < Object.keys(saveExchange).length; i++) {
         let newRow = organizerTable.insertRow()
         for (let j = 0; j < 2; j++) {       
