@@ -98,3 +98,11 @@ addParticipant.addEventListener("click", () => {
     localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
     window.location.reload()
 })
+
+const participantDropdown = document.getElementById("participantDropdown")
+for (let i = 0; i < allParticipants.length; i++) {
+    let newOption = document.createElement("option")
+    newOption.textContent = `Participant ${i + 1}: ${allParticipants[i]["name"]} \n`
+    newOption.dataset.id = allParticipants[i]["id"]
+    participantDropdown.appendChild("newOption")
+}
