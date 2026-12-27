@@ -82,6 +82,7 @@ function scramble() {
 
 addParticipant.addEventListener("click", () => {
     totalParticipantCount += 1
+    saveExchange["Total Participant Count"] = totalParticipantCount
     let newName = participantName.value
     let newParticipant = {}
     newParticipant["name"] = newName
