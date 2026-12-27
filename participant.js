@@ -6,7 +6,8 @@ sumbitID.addEventListener("click", () => {
   if (JSON.parse(localStorage.getItem(`exchange${exchangeIDInput.value}`)) !== undefined) {
     let exchangePButton = document.createElement("button")
     const params = new URLSearchParams({id: exchangeIDInput.value});
-    exchangeKey.href = `exchangeviewer.html?${params.toString()}`;
+    exchangePButton.href = `exchangeviewer.html?${params.toString()}`;
+    document.body.append(exchangePButton)
   } else {
     hellothere.textContent = "This exchange does not exist. Please try again with a valid ID."
     setTimeout(() => hellothere.textContent = "", 1000)
