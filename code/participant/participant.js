@@ -3,7 +3,7 @@ const sumbitID = document.getElementById("lookup")
 const errorTextP = document.getElementById("errorTextP")
 
 sumbitID.addEventListener("click", () => {
-  if (JSON.parse(localStorage.getItem(`exchange${exchangeIDInput.value}`)) !== null ) {
+  if (JSON.parse(localStorage.getItem(`exchange${exchangeIDInput.value}`)) !== null) {
     let exchangePButton = document.createElement("button")
     const params = new URLSearchParams({id: exchangeIDInput.value});
     exchangePButton.href = `html/participant/exchangeviewer.html?${params.toString()}`;
