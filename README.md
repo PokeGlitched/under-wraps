@@ -1,7 +1,7 @@
 # Under Wraps
 Keep your Secret Santa celebration under wraps!
 
-# About
+## About
 Hello! This is a Secret Santa program, but can be used for any anonymous gift givings.
 
 I made this because this year, my Secret Santa Exchange got pretty complicated with people dropping at the last minute, so I wanted to try my hand at coding some!
@@ -11,9 +11,17 @@ As of this point (12/27/26), the exchange functions technically work, but there 
 - Exchanges are only saved in localStorage, which in layman's terms means only syncs to one computer / Chrome profile.
 - Website isn't that great on mobile (haven't tested it out personally, but I haven't added ANY features to make it mobile friendly, so yea/)
 
-# How to Use
+## How to Use
 - Open website @ (not here yet)
 - Make a (fake, or even real) gift exchannge
 - Try out all of the features
 
 (No account required, just remember to save your link before closing out the tab.)
+
+## AI Declaration
+I used AI to debug code and get / explain built-in functions (although near the end of my time I learned how to use/peruse MDN!). 
+
+No code was AI written, and all bugs were cracked by me. 
+
+(Ex: AI: "bro this func is broke fr" Me: "oops i'll fix it")
+
