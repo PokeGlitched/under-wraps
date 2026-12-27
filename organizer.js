@@ -61,7 +61,7 @@ orgCreate.addEventListener("click", () => {
     }
     
     currentExchange["Exchange ID"] = makeExchangeID(6)
-    currentExchange["Participants"] = null
+    currentExchange["Participants"] = []
     IDSender.textContent = `Your Organizer Exchange Code is: ${currentExchange["Exchange ID"]}`
 
     localStorage.setItem(`exchange${currentExchange["Exchange ID"]}`, JSON.stringify(currentExchange))
