@@ -209,7 +209,7 @@ actionButton.addEventListener("click", () => {
         }
         document.body.append(participantTable)
     } else if (currentAction === "Reset Participant Exchange") {
-        allParticipants = {}
+        allParticipants = []
         saveExchange["Participants"] = allParticipants
         localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
         window.location.reload()
