@@ -88,7 +88,7 @@ addParticipant.addEventListener("click", () => {
     newParticipant["recipient"] = null
     newParticipant["hasJoined"] = null
     allParticipants.push(newParticipant)
-    if (allParticipants > 3) {
+    if (allParticipants.length > 3) {
         let shuffledIDs = scramble()
         for (let i = 0; i < allParticipants.length; i++) {
             allParticipants[i]["recipient"] = shuffledIDs[i]
