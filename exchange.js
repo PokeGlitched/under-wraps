@@ -78,12 +78,13 @@ function scramble() {
     }
     return shuffledParticipants;
 }
-
+let totalParticipantCount = 0
 addParticipant.addEventListener("click", () => {
+    totalParticipantCount += 1
     let newName = participantName.value
     let newParticipant = {}
     newParticipant["name"] = newName
-    newParticipant["id"] = `P${allParticipants.length}`
+    newParticipant["id"] = `P${totalParticipantCount}`
     newParticipant["email"] = null
     newParticipant["recipient"] = null
     newParticipant["hasJoined"] = null
