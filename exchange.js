@@ -1,8 +1,8 @@
 const organizerTable = document.getElementById("orgTable")
 const errorText = document.getElementById("errorText")
 const specificEx = new URLSearchParams(window.location.search).get("id");
-
 let saveExchange = JSON.parse(localStorage.getItem(`exchange${specificEx}`))
+let allParticipants = saveExchange["Participants"]
 
 if (saveExchange === null || saveExchange === undefined) {
     errorText.textContent = "This exchange does not exist. Please try again."
@@ -30,8 +30,9 @@ const addParticipant = document.getElementById("addParticipant")
 const participantName = document.getElementById("participantName")
 let participantCount = 0
 
+
 function scramble() {
-    let shuffledParticipants = saveExchange["Participants"]  
+    let shuffledParticipants = allParticipants  
     for (let i = shuffledParticipants.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [shuffledParticipants[i]["id"], shuffledParticipants[j]["id"]] = [shuffledParticipants[j]["id"], shuffledParticipants[i]["id"]];
@@ -48,10 +49,10 @@ addParticipant.addEventListener("click", () => {
     newParticipant["email"] = null
     newParticipant["recipient"] = null
     newParticipant["hasJoined"] = null
-    saveExchange["Participants"].push(newParticipant)
+    allParticipants.push(newParticipant)
     let shuffle = scramble()
-    for (let i = 0; i < saveExchange["Participants"].length; i++) {
-        saveExchange["Participants"][i]["recipient"] = shuffle[i]
+    for (let i = 0; i < allParticipants.length; i++) {
+        allParticipants[i]["recipient"] = shuffle[i]
     }
     participantName.value = ""
     localStorage.clear()
