@@ -212,5 +212,6 @@ actionButton.addEventListener("click", () => {
         allParticipants = {}
         saveExchange["Participants"] = allParticipants
         localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
+        window.location.reload()
     }
 })
