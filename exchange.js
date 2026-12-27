@@ -82,12 +82,10 @@ function scramble() {
         const j = Math.floor(Math.random() * (i + 1));
         [shuffledParticipants[i], shuffledParticipants[j]] = [shuffledParticipants[j], shuffledParticipants[i]];
     }
-    let goodShuffle
+    let goodShuffle = true
     for (let i = 0; i < allParticipants.length; i++) {
         if (allParticipants[i]["id"] === shuffledParticipants[i]) {
             goodShuffle = false
-        } else {
-            goodShuffle = true
         }
     } 
     if (!goodShuffle) {
