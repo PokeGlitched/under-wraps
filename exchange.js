@@ -106,3 +106,15 @@ for (let i = 0; i < allParticipants.length; i++) {
     newOption.dataset.id = allParticipants[i]["id"]
     participantDropdown.append(newOption)
 }
+
+const actionDropdown = document.getElementById("participantChoosing")
+const actionButton = document.getElementById("action")
+
+actionButton.addEventListener("click", () => {
+    let currentAction = actionDropdown.value
+    let currentParticipant = participantDropdown.selectedOptions.dataset.id
+
+    if (currentAction ===  "Remove Participant") {
+        
+    }
+})
