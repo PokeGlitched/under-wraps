@@ -2,9 +2,10 @@ const exchangeIDInput = document.getElementById("IDInput")
 const sumbitID = document.getElementById("lookup")
 const errorTextP = document.getElementById("errorTextP")
 
-sumbitID.addEventListener("click", () => {
+sumbitID.addEventListener("click", () => {   
   const saveExchange = JSON.parse(localStorage.getItem(`exchange${exchangeIDInput.value}`))
   if (saveExchange !== undefined) {
+    //#region dropdown
     let exchangeDropdown = document.createElement("select")
     for (let i = 0; i < saveExchange["Participants"].length; i++) {
       let currentParticipant = saveExchange["Participants"][i]
@@ -15,10 +16,13 @@ sumbitID.addEventListener("click", () => {
       option.value = currentParticipantID
       exchangeDropdown.append(option)
     }
+    document.body.append(exchangeDropdown)
+    //#endregion 
+    
     let participantParams = new URLSearchParams({exchangeID: saveExchange["id"], participantID: exchangeDropdown.value})
     const exchangePButton = document.createElement("button")
     exchangePButton.href = `html/participant/exchangeviewer.html?${participantParams.toString()}`
-    document.body.append(exchangeDropdown)
+    
     exchangePButton.style.whiteSpace = "pre-line"
     exchangePButton.textContent = "Pick your name out of this list. \n If your name isn't here, talk to your organizer."
     document.body.append(exchangePButton)
