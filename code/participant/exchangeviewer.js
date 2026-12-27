@@ -35,5 +35,24 @@ if (saveExchange !== null) {
             }
         }
     
-    
+    participantSelectBTN.addEventListener("click", () => {
+        let currentAction = participantSelector.value
+        if (currentAction === "renameSelf") {
+            let renameDiv = document.createElement("div")
+            let renamer = document.createElement("input")
+            renamer.placeholder = "New Name?"
+            let renameBTN = document.createElement("button")
+            renameBTN.textContent = "Rename?"
+            renameDiv.append(renamer)
+            renameDiv.append(renameBTN)
+            document.body.appendChild(renameDiv)
+            renameBTN.addEventListener("click", () => {
+                let newName = renamer.value.trim()
+                viewer.name = newName
+                localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
+                window.location.reload()
+                renameDiv.remove()
+            })
+        }
+    })
 }
