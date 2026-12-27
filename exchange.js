@@ -153,5 +153,20 @@ actionButton.addEventListener("click", () => {
             participantDropdown.append(newOption)
         }
         window.location.reload()
+    } else if (currentAction === "Rename Participant") {
+        let renameDiv = document.createElement("div")
+        let renamer = document.createElement("input")
+        let renameBTN = document.createElement("button")
+        renameDiv.append(renamer)
+        renameDiv.append(renameBTN)
+        document.body.appendChild(renameDiv)
+        renameBTN.addEventListener("click", () => {
+            let newName = renamer.value
+            let changedParticipant = allParticipants.find((participant) => participant.id === currentParticipant)
+            changedParticipant.name = newName
+            window.location.reload()
+            renameDiv.remove()
+        })
+
     }
 })
