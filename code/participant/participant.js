@@ -20,7 +20,6 @@ sumbitID.addEventListener("click", () => {
     exchangePButton.href = `html/participant/exchangeviewer.html?${participantParams.toString()}`
     document.body.append(exchangePButton)
   } else {
-
     errorTextP.textContent = "This exchange does not exist. Please try again with a valid ID."
     setTimeout(() => errorTextP.textContent = "", 1000)
   }
