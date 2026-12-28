@@ -22,7 +22,14 @@ if (saveExchange === null || saveExchange === undefined) {
                     newCell.classList.add("categoryHeader")
                     newCell.style.fontFamily = "var(--MoC)"
                 } else if (j === 1) {
-                    newCell.textContent = Object.values(saveExchange)[i]
+                    if (Object.keys(saveExchange)[i] === "Exchange Date"){
+                        let date = new Date (saveExchange["Date"])
+                        newCell.textContent = `${date.toLocaleString("en-US", {
+                            dateStyle: short,
+                            timeStyle: short
+                        })}`
+                    }
+                    else newCell.textContent = Object.values(saveExchange)[i]
                     newCell.classList.add("text")
                     newCell.style.textAlign = "center"
                 }
