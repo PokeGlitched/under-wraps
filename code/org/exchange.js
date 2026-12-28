@@ -39,7 +39,7 @@ if (saveExchange === null || saveExchange === undefined) {
                 } else if (j === 1) {
                     newCell.style.whiteSpace = "pre-line"
                     for (let k = 0; k < allParticipants.length; k++) {
-                        newCell.textContent += `Participant ${k + 1}: ${allParticipants[k]["name"]} \n`
+                        newCell.textContent += `Participant ${k + 1}: ${allParticipants[k]["Name"]} \n`
                     }
                     newCell.classList.add("text")
                     newCell.style.textAlign = "center"
@@ -75,7 +75,7 @@ function scramble() {
         return
     }
     for (let i = 0; i < allParticipants.length; i++) {
-        let currentID = allParticipants[i]["id"]
+        let currentID = allParticipants[i]["ID"]
         shuffledParticipants.push(currentID)
     }
     for (let i = shuffledParticipants.length - 1; i > 0; i--) {
@@ -84,7 +84,7 @@ function scramble() {
     }
     let goodShuffle = true
     for (let i = 0; i < allParticipants.length; i++) {
-        if (allParticipants[i]["id"] === shuffledParticipants[i]) {
+        if (allParticipants[i]["ID"] === shuffledParticipants[i]) {
             goodShuffle = false
         }
     } 
@@ -108,7 +108,7 @@ addParticipant.addEventListener("click", () => {
     if (allParticipants.length > 3) {
         let shuffledIDs = scramble()
         for (let i = 0; i < allParticipants.length; i++) {
-            allParticipants[i]["recipient"] = shuffledIDs[i]
+            allParticipants[i]["Recipient"] = shuffledIDs[i]
         }
     }
     participantName.value = ""
@@ -119,8 +119,8 @@ addParticipant.addEventListener("click", () => {
 const participantDropdown = document.getElementById("participantDropdown")
 for (let i = 0; i < allParticipants.length; i++) {
     let newOption = document.createElement("option")
-    newOption.textContent = `Participant ${i + 1}: ${allParticipants[i]["name"]} \n`
-    newOption.dataset.id = allParticipants[i]["id"]
+    newOption.textContent = `Participant ${i + 1}: ${allParticipants[i]["Name"]} \n`
+    newOption.dataset.id = allParticipants[i]["ID"]
     participantDropdown.append(newOption)
 }
 
@@ -143,15 +143,15 @@ actionButton.addEventListener("click", () => {
         if (allParticipants.length > 3) {
         let shuffledIDs = scramble()
         for (let i = 0; i < allParticipants.length; i++) {
-            allParticipants[i]["recipient"] = shuffledIDs[i]
+            allParticipants[i]["Recipient"] = shuffledIDs[i]
         }
         }
         localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
             participantDropdown.innerHTML = ""
             for (let i = 0; i < allParticipants.length; i++) {
                 let newOption = document.createElement("option")
-                newOption.textContent = `Participant ${i + 1}: ${allParticipants[i]["name"]} \n`
-                newOption.dataset.id = allParticipants[i]["id"]
+                newOption.textContent = `Participant ${i + 1}: ${allParticipants[i]["Name"]} \n`
+                newOption.dataset.id = allParticipants[i]["ID"]
             participantDropdown.append(newOption)
         }
         window.location.reload()
