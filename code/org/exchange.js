@@ -23,7 +23,8 @@ if (saveExchange === null || saveExchange === undefined) {
                     newCell.style.fontFamily = "var(--MoC)"
                 } else if (j === 1) {
                     if (Object.keys(saveExchange)[i] === "Exchange Date") {
-                        newCell.textContent = `${saveExchange["Exchange Date"].toLocaleDateString()} at ${saveExchange["ExchangeDate"].toLocaleTimeString()}`
+                        let currentDate = new Date(saveExchange["Exchange Date"])
+                        newCell.textContent = `${currentDate.toLocaleDateString()} at ${currentDate.toLocaleTimeString()}`
                     } else newCell.textContent = Object.values(saveExchange)[i]
                     newCell.classList.add("text")
                     newCell.style.textAlign = "center"
