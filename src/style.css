@@ -31,9 +31,20 @@ p, span, button, a, .text {
 a, button {
   background-color: var(--primary-color);
   color: var(--bg-color);
+  border: 2px solid;
   border-color: var(--accent-1);
   border-radius: 2px;
   padding: 2px;
+}
+
+input {
+  color: grey;
+  background-color: var(--bg-color);
+  filter: brightness(0.90);
+  border: 2px solid;
+  border-radius: 2px;
+  border-color: var(--accent-2);
+  font-family: var(--Berk);
 }
 
 a:hover, button:hover {
