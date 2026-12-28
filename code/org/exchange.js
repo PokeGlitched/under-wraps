@@ -191,17 +191,18 @@ actionButton.addEventListener("click", () => {
     } else if (currentAction === "See Participant Details") {
         let participantTable = document.createElement("table")
         participantTable.id = "participantTable"
-        for (let i = 0; i < Object.keys(currentParticipant).length; i++) {
+        participantTable.classList.add("viewingParticipant")
+        for (let i = 0; i < 2; i++) {
             let newRow = participantTable.insertRow()
-            for (let j = 0; j < 2; j++) {       
+            for (let j = 0; j < Object.keys(currentParticipant).length; j++) {       
                 let newCell = newRow.insertCell()
                 newCell.style.padding = "12px"
-                if (j === 0) {
-                    newCell.textContent = Object.keys(currentParticipant)[i]
+                if (i === 0) {
+                    newCell.textContent = Object.keys(currentParticipant)[j]
                     newCell.classList.add("categoryHeader")
                     newCell.style.fontFamily = "var(--MoC)"
-                } else if (j === 1) {
-                    newCell.textContent = Object.values(currentParticipant)[i]
+                } else if (i === 1) {
+                    newCell.textContent = Object.values(currentParticipant)[j]
                     newCell.classList.add("text")
                     newCell.style.textAlign = "center"
                 }
