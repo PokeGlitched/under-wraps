@@ -120,7 +120,7 @@ const participantDropdown = document.getElementById("participantDropdown")
 for (let i = 0; i < allParticipants.length; i++) {
     let newOption = document.createElement("option")
     newOption.textContent = `Participant ${i + 1}: ${allParticipants[i]["Name"]} \n`
-    newOption.dataset.ID = allParticipants[i]["ID"]
+    newOption.dataset.id = allParticipants[i]["ID"]
     participantDropdown.append(newOption)
 }
 
@@ -129,7 +129,7 @@ const actionButton = document.getElementById("action")
 
 actionButton.addEventListener("click", () => {
     let currentAction = actionDropdown.value
-    let currentParticipantID = participantDropdown.selectedOptions[0].dataset.ID
+    let currentParticipantID = participantDropdown.selectedOptions[0].dataset.id
     let currentParticipantIndex = allParticipants.findIndex((participant) => participant.ID === currentParticipantID)
     let currentParticipant = allParticipants.find((participant) => participant.ID === currentParticipantID)
     
