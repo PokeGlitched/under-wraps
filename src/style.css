@@ -37,7 +37,7 @@ a, button {
   padding: 2px;
 }
 
-input {
+input, select, option {
   color: grey;
   background-color: var(--bg-color);
   filter: brightness(0.90);
