@@ -202,7 +202,8 @@ actionButton.addEventListener("click", () => {
                     newCell.classList.add("categoryHeader")
                     newCell.style.fontFamily = "var(--MoC)"
                 } else if (i === 1) {
-                    newCell.textContent = Object.values(currentParticipant)[j]
+                    if (Object.values(currentParticipant)[j] !== null) newCell.textContent = Object.values(currentParticipant)[j]
+                    else newCell.textContent = "NotSet"
                     newCell.classList.add("text")
                     newCell.style.textAlign = "center"
                 }
