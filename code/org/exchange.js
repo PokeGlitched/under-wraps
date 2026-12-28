@@ -169,7 +169,7 @@ actionButton.addEventListener("click", () => {
         document.body.appendChild(renameDiv)
         renameBTN.addEventListener("click", () => {
             let newName = renamer.value.trim()
-            currentParticipant.name = newName
+            currentParticipant["Name"] = newName
             localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
             window.location.reload()
             renameDiv.remove()
@@ -186,7 +186,7 @@ actionButton.addEventListener("click", () => {
         document.body.appendChild(emailDiv)
         emailBTN.addEventListener("click", () => {
             let newEmail = emailer.value.trim()
-            currentParticipant.email = newEmail
+            currentParticipant["Email"] = newEmail
             localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
             window.location.reload()
             emailDiv.remove()
