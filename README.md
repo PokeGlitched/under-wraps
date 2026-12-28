@@ -34,3 +34,4 @@ No code was AI written, and all bugs were cracked by me.
 ## Screenies
 ![Landing Page Screenshot](src/assets/screenies/homepage.png)
 ![Exchange Maker Screenshot](src/assets/screenies/exchangeMaker.png)
+![Sample Exchange](src/assets/screenies/sampleExchangeOrgView.png)
