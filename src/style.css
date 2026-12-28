@@ -50,7 +50,7 @@ input {
   border-color: var(--accent-2);
 }
 
-input:focus {
+input:focus, .input:focus {
   border-color: var(--secondary-color);
 }
 
