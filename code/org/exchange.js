@@ -99,11 +99,11 @@ addParticipant.addEventListener("click", () => {
     saveExchange["Total Participant Count"] = totalParticipantCount
     let newName = participantName.value
     let newParticipant = {}
-    newParticipant["name"] = newName
-    newParticipant["id"] = `P${totalParticipantCount}`
-    newParticipant["email"] = null
-    newParticipant["recipient"] = null
-    newParticipant["hasJoined"] = false
+    newParticipant["Name"] = newName
+    newParticipant["ID"] = `P${totalParticipantCount}`
+    newParticipant["Email"] = null
+    newParticipant["Recipient"] = null
+    newParticipant["Has Joined"] = false
     allParticipants.push(newParticipant)
     if (allParticipants.length > 3) {
         let shuffledIDs = scramble()
