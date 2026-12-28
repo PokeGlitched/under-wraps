@@ -24,7 +24,7 @@ if (saveExchange === null || saveExchange === undefined) {
                 } else if (j === 1) {
                     if (Object.keys(saveExchange)[i] === "Exchange Date") {
                         let currentDate = new Date(saveExchange["Exchange Date"])
-                        newCell.textContent = `${currentDate.toLocaleDateString()} at ${currentDate.toLocaleTimeString()}`
+                        newCell.textContent = `${currentDate.toLocaleDateString()} at ${currentDate.toLocaleTimeString("en-US", {hour: "2-digit", minute: "2-digit"})}`
                     } else newCell.textContent = Object.values(saveExchange)[i]
                     newCell.classList.add("text")
                     newCell.style.textAlign = "center"
