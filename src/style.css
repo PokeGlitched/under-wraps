@@ -43,8 +43,15 @@ input, select, option {
   filter: brightness(0.90);
   border: 2px solid;
   border-radius: 2px;
-  border-color: var(--accent-2);
   font-family: var(--Berk);
+}
+
+input {
+  border-color: var(--accent-2);
+}
+
+select, option {
+  border-color: var(--accent-1);
 }
 
 a:hover, button:hover {
