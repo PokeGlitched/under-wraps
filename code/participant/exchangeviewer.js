@@ -13,8 +13,8 @@ function participantFinder(givenID) {
 
 if (saveExchange !== null) {
     const viewer = participantFinder(specificPerson)
-    const reciever = participantFinder(viewer["recipient"])
-    const recieverName = reciever["name"]
+    const reciever = participantFinder(viewer["Recipient"])
+    const recieverName = reciever["Name"]
     
     for (let i = 0; i < Object.keys(viewer).length; i++) {
             let newRow = detailsTable.insertRow()
