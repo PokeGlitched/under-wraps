@@ -50,8 +50,16 @@ input {
   border-color: var(--accent-2);
 }
 
+input:focus {
+  border-color: var(--secondary-color);
+}
+
 select, option {
   border-color: var(--accent-1);
+}
+
+select:focus, option:focus {
+  border-color: var(--primary-color);
 }
 
 a:hover, button:hover {
