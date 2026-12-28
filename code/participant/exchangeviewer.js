@@ -8,7 +8,7 @@ const participantSelectBTN = document.getElementById("participantSelectBTN")
 const secretText = document.getElementById("secretText")
 
 function participantFinder(givenID) {
-    return allParticipantsList.find((participant) => participant.id === givenID)
+    return allParticipantsList.find((participant) => participant.ID === givenID)
 }
 
 if (saveExchange !== null) {
@@ -49,7 +49,7 @@ if (saveExchange !== null) {
             document.body.appendChild(renameDiv)
             renameBTN.addEventListener("click", () => {
                 let newName = renamer.value.trim()
-                viewer.name = newName
+                viewer["Name"] = newName
                 localStorage.setItem(`exchange${specificExchange}`, JSON.stringify(saveExchange))
                 window.location.reload()
                 renameDiv.remove()
