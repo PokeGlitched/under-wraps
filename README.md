@@ -12,7 +12,7 @@ As of this point (12/27/26), the exchange functions technically work, but there 
 - Website isn't that great on mobile (haven't tested it out personally, but I haven't added ANY features to make it mobile friendly, so yea/)
 
 ## How to Use
-- Open website @ (not here yet)
+- Open website @ https://pokeglitched.github.io/under-wraps/
 - Make a (fake, or even real) gift exchannge
 - Try out all of the features
 
