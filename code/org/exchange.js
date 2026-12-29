@@ -22,7 +22,10 @@ if (saveExchange === null || saveExchange === undefined) {
                     newCell.classList.add("categoryHeader")
                     newCell.style.fontFamily = "var(--MoC)"
                 } else if (j === 1) {
-                    newCell.textContent = Object.values(saveExchange)[i]
+                    if (Object.keys(saveExchange)[i] === "Exchange Date") {
+                        let currentDate = new Date(saveExchange["Exchange Date"])
+                        newCell.textContent = `${currentDate.toLocaleDateString()} at ${currentDate.toLocaleTimeString("en-US", {hour: "2-digit", minute: "2-digit"})}`
+                    } else newCell.textContent = Object.values(saveExchange)[i]
                     newCell.classList.add("text")
                     newCell.style.textAlign = "center"
                 }
@@ -39,7 +42,7 @@ if (saveExchange === null || saveExchange === undefined) {
                 } else if (j === 1) {
                     newCell.style.whiteSpace = "pre-line"
                     for (let k = 0; k < allParticipants.length; k++) {
-                        newCell.textContent += `Participant ${k + 1}: ${allParticipants[k]["name"]} \n`
+                        newCell.textContent += `Participant ${k + 1}: ${allParticipants[k]["Name"]} \n`
                     }
                     newCell.classList.add("text")
                     newCell.style.textAlign = "center"
@@ -75,7 +78,7 @@ function scramble() {
         return
     }
     for (let i = 0; i < allParticipants.length; i++) {
-        let currentID = allParticipants[i]["id"]
+        let currentID = allParticipants[i]["ID"]
         shuffledParticipants.push(currentID)
     }
     for (let i = shuffledParticipants.length - 1; i > 0; i--) {
@@ -84,7 +87,7 @@ function scramble() {
     }
     let goodShuffle = true
     for (let i = 0; i < allParticipants.length; i++) {
-        if (allParticipants[i]["id"] === shuffledParticipants[i]) {
+        if (allParticipants[i]["ID"] === shuffledParticipants[i]) {
             goodShuffle = false
         }
     } 
@@ -99,16 +102,16 @@ addParticipant.addEventListener("click", () => {
     saveExchange["Total Participant Count"] = totalParticipantCount
     let newName = participantName.value
     let newParticipant = {}
-    newParticipant["name"] = newName
-    newParticipant["id"] = `P${totalParticipantCount}`
-    newParticipant["email"] = null
-    newParticipant["recipient"] = null
-    newParticipant["hasJoined"] = false
+    newParticipant["Name"] = newName
+    newParticipant["ID"] = `P${totalParticipantCount}`
+    newParticipant["Email"] = null
+    newParticipant["Recipient"] = null
+    newParticipant["Has Joined"] = false
     allParticipants.push(newParticipant)
     if (allParticipants.length > 3) {
         let shuffledIDs = scramble()
         for (let i = 0; i < allParticipants.length; i++) {
-            allParticipants[i]["recipient"] = shuffledIDs[i]
+            allParticipants[i]["Recipient"] = shuffledIDs[i]
         }
     }
     participantName.value = ""
@@ -119,8 +122,8 @@ addParticipant.addEventListener("click", () => {
 const participantDropdown = document.getElementById("participantDropdown")
 for (let i = 0; i < allParticipants.length; i++) {
     let newOption = document.createElement("option")
-    newOption.textContent = `Participant ${i + 1}: ${allParticipants[i]["name"]} \n`
-    newOption.dataset.id = allParticipants[i]["id"]
+    newOption.textContent = `Participant ${i + 1}: ${allParticipants[i]["Name"]} \n`
+    newOption.dataset.id = allParticipants[i]["ID"]
     participantDropdown.append(newOption)
 }
 
@@ -130,8 +133,8 @@ const actionButton = document.getElementById("action")
 actionButton.addEventListener("click", () => {
     let currentAction = actionDropdown.value
     let currentParticipantID = participantDropdown.selectedOptions[0].dataset.id
-    let currentParticipantIndex = allParticipants.findIndex((participant) => participant.id === currentParticipantID)
-    let currentParticipant = allParticipants.find((participant) => participant.id === currentParticipantID)
+    let currentParticipantIndex = allParticipants.findIndex((participant) => participant.ID === currentParticipantID)
+    let currentParticipant = allParticipants.find((participant) => participant.ID === currentParticipantID)
     
     let pT = document.getElementById("participantTable")
     if (pT) pT.remove()
@@ -143,15 +146,15 @@ actionButton.addEventListener("click", () => {
         if (allParticipants.length > 3) {
         let shuffledIDs = scramble()
         for (let i = 0; i < allParticipants.length; i++) {
-            allParticipants[i]["recipient"] = shuffledIDs[i]
+            allParticipants[i]["Recipient"] = shuffledIDs[i]
         }
         }
         localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
             participantDropdown.innerHTML = ""
             for (let i = 0; i < allParticipants.length; i++) {
                 let newOption = document.createElement("option")
-                newOption.textContent = `Participant ${i + 1}: ${allParticipants[i]["name"]} \n`
-                newOption.dataset.id = allParticipants[i]["id"]
+                newOption.textContent = `Participant ${i + 1}: ${allParticipants[i]["Name"]} \n`
+                newOption.dataset.id = allParticipants[i]["ID"]
             participantDropdown.append(newOption)
         }
         window.location.reload()
@@ -166,7 +169,7 @@ actionButton.addEventListener("click", () => {
         document.body.appendChild(renameDiv)
         renameBTN.addEventListener("click", () => {
             let newName = renamer.value.trim()
-            currentParticipant.name = newName
+            currentParticipant["Name"] = newName
             localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
             window.location.reload()
             renameDiv.remove()
@@ -183,7 +186,7 @@ actionButton.addEventListener("click", () => {
         document.body.appendChild(emailDiv)
         emailBTN.addEventListener("click", () => {
             let newEmail = emailer.value.trim()
-            currentParticipant.email = newEmail
+            currentParticipant["Email"] = newEmail
             localStorage.setItem(`exchange${specificEx}`, JSON.stringify(saveExchange))
             window.location.reload()
             emailDiv.remove()
@@ -191,17 +194,19 @@ actionButton.addEventListener("click", () => {
     } else if (currentAction === "See Participant Details") {
         let participantTable = document.createElement("table")
         participantTable.id = "participantTable"
-        for (let i = 0; i < Object.keys(currentParticipant).length; i++) {
+        participantTable.classList.add("viewingParticipant")
+        for (let i = 0; i < 2; i++) {
             let newRow = participantTable.insertRow()
-            for (let j = 0; j < 2; j++) {       
+            for (let j = 0; j < Object.keys(currentParticipant).length; j++) {       
                 let newCell = newRow.insertCell()
                 newCell.style.padding = "12px"
-                if (j === 0) {
-                    newCell.textContent = Object.keys(currentParticipant)[i]
+                if (i === 0) {
+                    newCell.textContent = Object.keys(currentParticipant)[j]
                     newCell.classList.add("categoryHeader")
                     newCell.style.fontFamily = "var(--MoC)"
-                } else if (j === 1) {
-                    newCell.textContent = Object.values(currentParticipant)[i]
+                } else if (i === 1) {
+                    if (Object.values(currentParticipant)[j] !== null) newCell.textContent = Object.values(currentParticipant)[j]
+                    else newCell.textContent = "NotSet"
                     newCell.classList.add("text")
                     newCell.style.textAlign = "center"
                 }

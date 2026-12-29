@@ -63,7 +63,7 @@ orgCreate.addEventListener("click", () => {
     currentExchange["Exchange ID"] = makeExchangeID(6)
     currentExchange["Participants"] = []
     currentExchange["Total Participant Count"] = 0
-    IDSender.value = `Your Organizer Exchange Code is: ${currentExchange["Exchange ID"]}`
+    IDSender.textContent = `${currentExchange["Exchange ID"]}`
 
     localStorage.setItem(`exchange${currentExchange["Exchange ID"]}`, JSON.stringify(currentExchange))
 
@@ -114,7 +114,7 @@ const ExchangeCheckout = document.getElementById("ExchangeCheckout")
 const IDPassword = document.getElementById("IDPassword")
 
 ExchangeCheckout.addEventListener("click", () => {
-  let currentExchangeID = exchangeIDInput.value
+  let currentExchangeID = exchangeIDInput.value.trim()
   let currentExchangePassword = IDPassword.value
   if (currentExchangeID.trim() == "" || currentExchangePassword.trim() == "") {
     ExchangeCheckout.textContent = "One of the fields was left blank. Please enter both the ID and a password to access your exchange."

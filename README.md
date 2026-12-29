@@ -29,4 +29,4 @@ No code was AI written, and all bugs were cracked by me.
 
 ## Tech Used
 - The Big Three (HTML/JS/CSS)
-- Pretty sure that's it, may have some left over code from databases/imports that I forgot about.
+- Pretty sure that's it, may have some left over code.

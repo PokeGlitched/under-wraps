@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/src/assets/logo/VERT_underwrapslogo.svg">
     <link href="/src/style.css" rel="stylesheet">
     <title>Under Wraps</title>
 </head>
@@ -16,27 +17,27 @@
         </tr>
         <tr>
             <th class="categoryHeader"><p>Exchange Name</p></th>
-            <td><input type="text" required></td>
+            <td><input type="text" class="input" required></td>
         </tr>
         <tr>
             <th class="categoryHeader"><p>Organizer Name</p></th>
-            <td><input type="text" required></td>
+            <td><input type="text" class="input" required></td>
         </tr>
         <tr>
             <th class="categoryHeader"><p>Exchange Date</p></th>
-            <td><input id="dateGetter" type="datetime-local" required></td>
+            <td><input id="dateGetter" class="input" type="datetime-local" required></td>
         </tr>
         <tr>
             <th class="categoryHeader"><p>Exchange Password</p></th>
-            <td><input type="text" required></td>
+            <td><input type="text" class="input" required></td>
         </tr>
         <tr>
             <th class="categoryHeader"><p>Budget</p></th>
-            <td><input type="number" min=0 step=0.5 id="budgie"></td>
+            <td><input type="number" class="input" min=0 step=0.5 id="budgie"></td>
         </tr>
         <tr>
             <th class="categoryHeader"><p>Description</p></th>
-            <td><input type="text"></td>
+            <td><input type="text" class="input"></td>
         </tr>
         
     </table>
@@ -46,8 +47,8 @@
 </div>
 <br>
 
-<span class="jigglyTitle" id="IDSender">Your Organizer Exchange Code is: ??????</span>
-<br>
+<span class="jigglyTitle" >Your Organizer Exchange Code is: </span>
+<p id="IDSender">??????</p>
 <input id="IDInput" type="text" placeholder="View Exchange?">
 <input id="IDPassword" type="text" placeholder="Exchange Password?">
 <button id="lookup">Lookup Exchange (No Password Needed)</button>

@@ -8,13 +8,13 @@ const participantSelectBTN = document.getElementById("participantSelectBTN")
 const secretText = document.getElementById("secretText")
 
 function participantFinder(givenID) {
-    return allParticipantsList.find((participant) => participant.id === givenID)
+    return allParticipantsList.find((participant) => participant.ID === givenID)
 }
 
 if (saveExchange !== null) {
     const viewer = participantFinder(specificPerson)
-    const reciever = participantFinder(viewer["recipient"])
-    const recieverName = reciever["name"]
+    const reciever = participantFinder(viewer["Recipient"])
+    const recieverName = reciever["Name"]
     
     for (let i = 0; i < Object.keys(viewer).length; i++) {
             let newRow = detailsTable.insertRow()
@@ -49,7 +49,7 @@ if (saveExchange !== null) {
             document.body.appendChild(renameDiv)
             renameBTN.addEventListener("click", () => {
                 let newName = renamer.value.trim()
-                viewer.name = newName
+                viewer["Name"] = newName
                 localStorage.setItem(`exchange${specificExchange}`, JSON.stringify(saveExchange))
                 window.location.reload()
                 renameDiv.remove()
